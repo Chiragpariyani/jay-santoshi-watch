@@ -334,15 +334,17 @@ REVIEW_FOR = {"watch-battery-replacement": 0, "watch-repair": 0, "wall-clock-rep
               "seiko": 0, "ajanta": 1}
 
 
-SVC_PHOTOS = {"wrist-watches": ["display", "interior"], "wall-clocks": ["interior", "station-clock", "alarm-clock"],
-              "gift-watches": ["display", "station-clock", "alarm-clock"], "wall-clock-repair": ["interior"],
+SVC_PHOTOS = {"wrist-watches": ["display", "sonata-chrono", "timex-ladies", "sonata-sleek"],
+              "wall-clocks": ["interior", "ajanta-designer", "ajanta-classique", "station-clock", "alarm-clock"],
+              "gift-watches": ["gift-box", "sonata-gold", "display", "ajanta-designer"], "wall-clock-repair": ["interior"],
               "watch-accessories": ["interior"], "watch-battery-replacement": ["storefront"],
               "watch-strap-replacement": ["storefront"], "watch-repair": ["interior"],
               "car-key-battery-replacement": ["storefront"], "remote-batteries": ["interior"],
               "coin-cell-batteries": ["interior"], "watch-movement-replacement": ["interior", "station-clock"],
-              "watch-chain-replacement": ["display"], "smartwatch-straps": ["interior"]}
-BRAND_PHOTOS = {"titan": ["display", "storefront"], "sonata": ["display"], "fastrack": ["interior"],
-                "lamex": ["storefront", "interior"], "maxima": ["storefront"], "ajanta": ["station-clock", "alarm-clock", "interior"]}
+              "watch-chain-replacement": ["display", "sonata-chrono"], "smartwatch-straps": ["interior"]}
+BRAND_PHOTOS = {"titan": ["display", "storefront"], "sonata": ["sonata-gold", "sonata-chrono", "sonata-sleek", "display"],
+                "fastrack": ["interior"], "timex": ["timex-ladies"], "lamex": ["storefront", "interior"], "maxima": ["storefront"],
+                "ajanta": ["ajanta-designer", "ajanta-classique", "station-clock", "alarm-clock"]}
 
 
 def photo(key, eager=False, cls="photo"):
@@ -1056,7 +1058,7 @@ def build_about():
 <p>We help people in Chandkheda and across Ahmedabad keep their watches and clocks running. We change batteries, repair watches and wall clocks, fit new straps, chains and glass, and sell {e(', '.join(SOLD_WATCH_BRANDS))} watches and Ajanta wall, digital and alarm clocks for daily use and gifting.</p>
 <h2>How we work</h2>{ticks(["We check your watch in front of you", "We explain the problem in simple words", "We tell you the price before starting", "We test everything before handing it back", "We tell you honestly if a job needs a specialist or brand service centre"])}
 <h2>What customers say</h2>{ticks([t + ": " + d for t, d in REVIEW_THEMES])}
-</div></section>{gallery(list(PHOTOS), "Photos of our shop", alt=True)}{reviews_section(range(len(REVIEWS)), "Reviews from our customers")}{cta_block()}"""
+</div></section>{gallery([k for k in PHOTOS if k != "storefront-wide"], "Photos of our shop", alt=True)}{reviews_section(range(len(REVIEWS)), "Reviews from our customers")}{cta_block()}"""
     page("/about/", f"About {B['name']} | Watch Shop in Chandkheda, Ahmedabad",
          f"About {B['name']}: a trusted local watch shop and watch & clock repair service in Nigam Nagar, Chandkheda, Ahmedabad. Rated {B['rating']}★ by {B['review_count']}+ customers.",
          body, crumbs=crumbs, priority="0.6")
@@ -1073,7 +1075,10 @@ def build_contact():
 <section><div class="wrap two"><div>{map_embed()}</div><div>{nap_card()}
 <h2>Opening hours</h2><table class="hours"><tbody>{rows}</tbody></table>
 <p class="note">Hours may change on festivals and public holidays. Please call before a special trip.</p></div></div></section>
-{gallery(["storefront", "interior"], "How to find us", alt=True, intro="Look for the red TITAN – Jay Santoshi Watch signboard (Gujarati: જય સંતોષી વૉચ) at Swapna Shilp Complex, Nigam Nagar, near ONGC.")}"""
+<section class="alt"><div class="wrap"><h2 style="margin-top:0">How to find us</h2>
+<p>Look for the red TITAN – Jay Santoshi Watch signboard (Gujarati: જય સંતોષી વૉચ) at Swapna Shilp Complex, Nigam Nagar, near ONGC.</p>
+{photo("storefront-wide", cls="photo photo-wide")}</div></section>
+{gallery(["storefront", "interior"], "Inside and outside the shop")}"""
     page("/contact/", f"Contact & Directions | {B['name']}, Chandkheda, Ahmedabad",
          f"{B['name']}, Swapna Shilp Complex, Nigam Nagar, Chandkheda, Ahmedabad 382424. Call {B['phone_display']}. Open daily 10:30 AM–9 PM.",
          body, crumbs=crumbs, priority="0.8")
