@@ -6,16 +6,16 @@ Shop No. 1, Swapna Shilp Complex, Nigam Nagar, Chandkheda, Ahmedabad 382424.
 It's a plain static site: fast HTML pages with no JavaScript framework, built by a small Python script.
 The ready-to-deploy website is in the **`public/`** folder.
 
-## What's inside (123 pages)
+## What's inside (164 pages)
 
 | Section | URL | Purpose |
 | --- | --- | --- |
 | Home | `/` | Main page for "watch shop / watch repair Chandkheda" |
-| Services (10) | `/services/<service>/` | Watch repair, battery, strap, glass, servicing, clock repair, watches, wall clocks, accessories, gifts |
-| Areas (44) | `/areas/<area>/` | One page per locality in Ahmedabad and Gandhinagar ("watch shop in Motera", etc.) |
-| Area + service (44) | `/areas/<area>/<service>/` | Neighbouring areas × 4 key services ("watch battery replacement in Sabarmati") |
-| Brands (10) | `/brands/<brand>/` | Titan, Sonata, Fastrack, Casio, Timex, Maxima, HMT, Fossil, Citizen, Ajanta & Orpat |
-| Guides (8) | `/guides/<guide>/` | Answer-first articles for Google, AI Overviews, ChatGPT and Perplexity |
+| Services (16) | `/services/<service>/` | Repairs (watch, battery, strap, chain, glass, servicing, movement, clock, car-key battery) and shop pages (watches, wall clocks, accessories, smartwatch straps, batteries, gifts) |
+| Areas (56) | `/areas/<area>/` | One page per locality in Ahmedabad and Gandhinagar ("watch shop in Motera", etc.), in 3 distance tiers |
+| Area + service (48) | `/areas/<area>/<service>/` | Neighbouring areas × 4 key services ("watch battery replacement in Sabarmati"). Don't add more: they get very few searches |
+| Brands (26) | `/brands/<brand>/`, `…/watches/`, `…/service/` | 12 brands; brands we sell also get a sales page and a service page |
+| Guides (10) | `/guides/<guide>/` | Answer-first articles for Google, AI Overviews, ChatGPT and Perplexity |
 | FAQ, About, Contact | `/faq/`, `/about/`, `/contact/` | |
 
 **SEO / AEO / GEO features**
@@ -46,19 +46,40 @@ The ready-to-deploy website is in the **`public/`** folder.
 
 ## Analytics: counting calls, WhatsApps and direction requests
 
-Analytics is off until you add a Google Analytics 4 ID.
+Google Analytics 4 is on (`GA4_ID = "G-NM9G1EMDLD"` in `src/data.py`; set it to `""` to switch it off).
+The tag loads after the page has finished loading, so it doesn't slow the site down.
+Don't also add the `GTM-5FNZ7ZWQ` snippet: it loads the same Google tag, and every visit would be counted twice.
 
-1. In [Google Analytics](https://analytics.google.com), create a GA4 property and a Web data stream for `https://www.jaysantoshi.watch`. Copy its Measurement ID (`G-…`).
-2. Paste it into `GA4_ID` in `src/data.py`, rebuild and deploy.
-3. Every page then records these events, each with `link_location` (`sticky_bar`, `header`, `footer` or `page`):
-   `call_click`, `whatsapp_click`, `directions_click` and `reviews_click`.
-   In GA4, open Admin → Events and mark the first three as **key events**.
-4. In GA4 Admin, link Search Console, so search queries and visits show up side by side.
-5. In Google Business Profile, set the Website field to
+Every page records these events, each with `link_location` (`sticky_bar`, `header`, `footer` or `page`) and `link_text`:
+
+| Event | Fired when someone taps |
+| --- | --- |
+| `call_click` | a phone number |
+| `whatsapp_click` | a WhatsApp button (`link_text` "WhatsApp a photo first" = the photo-quote button) |
+| `directions_click` | Directions / Get directions |
+| `write_review_click` | Write a review |
+| `reviews_click` | the ★ rating link |
+| `map_click` | Open in Google Maps (contact page) |
+
+To finish setting up:
+1. In GA4, open Admin → Events and mark `call_click`, `whatsapp_click` and `directions_click` as **key events**.
+2. In GA4 Admin, link Search Console, so search queries and visits show up side by side.
+3. In Google Business Profile, set the Website field to
    `https://www.jaysantoshi.watch/?utm_source=google&utm_medium=organic&utm_campaign=gbp`
-   so visits from the Maps listing show up as their own campaign in GA4. The page's canonical tag still points to the clean URL.
+   so visits from the Maps listing show up as their own campaign. The canonical tag still points to the clean URL.
 
-The WhatsApp buttons already pre-fill the area or service the visitor was reading ("Hello, I am from Motera…"), so the shop can see where each chat came from.
+The WhatsApp buttons pre-fill the page or area the visitor was on ("Hello, I am from Gandhinagar…"), so the shop can see where each chat came from.
+
+## Reviews QR card
+
+`https://www.jaysantoshi.watch/review/` forwards to the shop's Google "write a review" form (`write_review_url` in `src/data.py`).
+Print it as a QR code for the counter. The page is `noindex` and isn't in the sitemap.
+
+## Page dates in the sitemap
+
+`src/lastmod.json` stores a fingerprint of each page's title, description and main content.
+A page's `<lastmod>` (and the "Updated" date on guides) only moves when that content changes, not on every rebuild,
+so Google can trust the dates. Commit `src/lastmod.json` together with the rebuilt `public/` folder.
 
 ## Editing content
 

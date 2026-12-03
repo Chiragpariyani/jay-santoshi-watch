@@ -13,7 +13,7 @@ SITE_URL = "https://www.jaysantoshi.watch"
 # Google Analytics 4 measurement ID, e.g. "G-AB12CD34EF" (GA4 → Admin → Data streams → Web).
 # Leave empty to switch analytics off. When set, every page also records taps on
 # Call, WhatsApp, Directions and Google-reviews links as GA4 events.
-GA4_ID = ""
+GA4_ID = "G-NM9G1EMDLD"
 
 BUSINESS = {
     "name": "Jay Santoshi Watch",
@@ -37,9 +37,14 @@ BUSINESS = {
     "closes": "21:00",
     "rating": "4.9",
     "review_count": "209",
-    "maps_url": "https://www.google.com/maps/search/?api=1&query=Jay+Santoshi+Watch+Chandkheda+Ahmedabad",
+    # Google place ID of the shop's Business Profile, so Maps links open the exact listing.
+    "place_id": "ChIJec6qkrODXjkRF0zcDkwL924",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Jay+Santoshi+Watch&query_place_id=ChIJec6qkrODXjkRF0zcDkwL924",
+    "directions_url": "https://www.google.com/maps/dir/?api=1&destination=Jay+Santoshi+Watch&destination_place_id=ChIJec6qkrODXjkRF0zcDkwL924",
     "maps_embed": "https://maps.google.com/maps?q=Jay+Santoshi+Watch,+Swapna+Shilp+Complex,+Nigam+Nagar,+Chandkheda,+Ahmedabad&output=embed",
-    "review_url": "https://www.google.com/maps/search/?api=1&query=Jay+Santoshi+Watch+Chandkheda+Ahmedabad",
+    "review_url": "https://www.google.com/maps/search/?api=1&query=Jay+Santoshi+Watch&query_place_id=ChIJec6qkrODXjkRF0zcDkwL924",
+    # "Write a review" form, from Business Profile → Ask for reviews. Also served at /review/ for the QR card.
+    "write_review_url": "https://g.page/r/CRdM3A5MC_duEAE/review",
     "same_as": [
         "https://m.justdial.com/Ahmedabad/Jay-Santoshi-Watch-Company-Near-Ongc-Company-Nagar-Nigam-Chandkheda/079PXX79-XX79-110124102207-Q7F9_BZDET",
     ],
@@ -355,10 +360,13 @@ SERVICES = [
         "kind": "shop",
         "in_areas": False,
         "keyword": "wall clock shop",
+        "title": "Wall Clock Shop in Chandkheda, Ahmedabad: Ajanta, Silent & Digital Clocks",
+        "desc": "Wall clocks for new homes and housewarming gifts in Chandkheda, Ahmedabad: Ajanta, silent (non-ticking), pendulum-style and digital LED clocks. Open daily.",
         "short": "Wall clocks for living rooms, bedrooms, offices and shops, plus clocks for housewarming gifts.",
         "intro": [
             "A wall clock is something everyone in the home looks at every day. At our Chandkheda shop you can choose from wall clocks in different sizes, designs and colours, for the living room, bedroom, kitchen, office or shop.",
             "Wall clocks are also a popular housewarming (vastu / gruh pravesh) and office-opening gift. Come in and we'll help you choose.",
+            "Setting up a new home? Pick clocks for every room in one visit, and if a clock ever stops, we repair it and replace its movement at the same shop.",
         ],
         "includes": [
             "Living room and decorative wall clocks",
@@ -375,6 +383,12 @@ SERVICES = [
              "Yes. We have sweep-movement (silent) wall clocks that are good for bedrooms and study rooms."),
             ("Is a wall clock a good housewarming gift?",
              "Yes. Wall clocks are one of the most popular housewarming and office-opening gifts in Ahmedabad. We can help you pick a design that suits the home."),
+            ("Do you sell Ajanta wall clocks?",
+             "Yes. We sell Ajanta wall clocks, double-sided station clocks, digital LED clocks and RGB digital alarm clocks."),
+            ("What if my wall clock stops working later?",
+             "Bring it back to us. We repair wall clocks and replace worn-out movements, often keeping the original dial and frame."),
+            ("Can I see the designs before coming?",
+             "Yes. WhatsApp us on +91 90991 38100 with the room and your budget, and we'll send photos of what's in stock."),
         ],
         "local": "દીવાલ ઘડિયાળ · दीवार घड़ी",
     },
@@ -427,6 +441,8 @@ SERVICES = [
              "We stock straps for Apple Watch, Samsung, Noise, boAt, Fire-Boltt, Amazfit and Fastrack Reflex. Bring your watch or send its model on WhatsApp and we'll check the fit."),
             ("How do I know my smartwatch strap size?",
              "Smartwatch straps depend on the model and case size (for example 41 mm or 45 mm on Apple Watch, or 20 mm and 22 mm quick-release straps). Bring the watch and we'll match it."),
+            ("Do you repair smartwatches?",
+             "No. We don't repair smartwatches (screens, batteries, charging or software). For repairs, please contact your smartwatch brand's service centre. We sell and fit smartwatch straps and belts."),
             ("Do you sell smartwatch chargers or screen guards?",
              "No, we only sell straps and belts for smartwatches."),
         ],
@@ -495,10 +511,13 @@ SERVICES = [
         "kind": "shop",
         "in_areas": False,
         "keyword": "gift watches",
+        "title": "Watch & Clock Gifts in Chandkheda, Ahmedabad: Weddings, Housewarming",
+        "desc": "Wedding, anniversary and housewarming gifts in Chandkheda, Ahmedabad: couple watches, Titan watches from an authorised dealer, and wall clocks. Gift-wrapped.",
         "short": "Watches and clocks for birthdays, weddings, anniversaries, Raksha Bandhan, Diwali and corporate gifting.",
         "intro": [
             "A watch is a gift people use every day and remember for years. Whether it's a birthday, an anniversary, a wedding, Raksha Bandhan, Diwali, or a gift for your staff, we'll help you choose the right watch or clock within your budget.",
             "Tell us who it's for and your budget, and we'll show you the best options. We'll even size the strap if you know the person's wrist size.",
+            "Couple watches and Titan watches are popular wedding and anniversary gifts. We're an authorised Titan dealer, so every Titan watch we sell is genuine and comes with the brand's warranty card.",
         ],
         "includes": [
             "Watches for him and for her",
@@ -511,6 +530,10 @@ SERVICES = [
         "faqs": [
             ("Do you take bulk orders for corporate or Diwali gifts?",
              "Yes. Call us with the quantity and budget and we'll suggest options and confirm availability."),
+            ("Do you have couple watches for weddings?",
+             "Yes. We have matching his-and-hers watches. WhatsApp us your budget on +91 90991 38100 and we'll send photos of what's in stock."),
+            ("Can you gift-wrap the watch?",
+             "Yes. We pack gifts in a watch box and gift wrap at the shop."),
             ("What is a good watch gift for Raksha Bandhan?",
              "A stylish analog or smart-looking digital watch is a popular Raksha Bandhan gift for brothers and sisters. Visit us and we'll show you options in your budget."),
         ],

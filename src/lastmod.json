@@ -1,0 +1,662 @@
+{
+"/": {
+"date": "2026-12-03",
+"hash": "3c01a8fcf1767f86"
+},
+"/404.html": {
+"date": "2026-11-16",
+"hash": "30aa5c7e877ba129"
+},
+"/about/": {
+"date": "2026-11-16",
+"hash": "41485e4a256fa5aa"
+},
+"/areas/": {
+"date": "2026-11-16",
+"hash": "71e3662a717f3aa7"
+},
+"/areas/adalaj/": {
+"date": "2026-12-03",
+"hash": "c3a76a5da88851b1"
+},
+"/areas/adani-shantigram/": {
+"date": "2026-12-03",
+"hash": "3175068ae55e8659"
+},
+"/areas/ashram-road/": {
+"date": "2026-12-03",
+"hash": "cfcea5222e4688b0"
+},
+"/areas/bapunagar/": {
+"date": "2026-12-03",
+"hash": "00b180e354063709"
+},
+"/areas/bhaijipura/": {
+"date": "2026-12-03",
+"hash": "23620c9414c8b6ef"
+},
+"/areas/bhat/": {
+"date": "2026-11-16",
+"hash": "52442b6c9199b2a4"
+},
+"/areas/bhat/wall-clock-repair/": {
+"date": "2026-11-16",
+"hash": "1d0587a778c6c7e4"
+},
+"/areas/bhat/watch-battery-replacement/": {
+"date": "2026-11-16",
+"hash": "aa3e18c684c5960e"
+},
+"/areas/bhat/watch-repair/": {
+"date": "2026-11-16",
+"hash": "b5488e36028d654d"
+},
+"/areas/bhat/watch-strap-replacement/": {
+"date": "2026-11-16",
+"hash": "b0cb620ba6fefb88"
+},
+"/areas/bodakdev/": {
+"date": "2026-12-03",
+"hash": "d106c9e59a377bcd"
+},
+"/areas/bopal/": {
+"date": "2026-12-03",
+"hash": "1e54ee10034fc566"
+},
+"/areas/chanakyapuri/": {
+"date": "2026-12-03",
+"hash": "70afc6133be8ce46"
+},
+"/areas/chandkheda/": {
+"date": "2026-11-16",
+"hash": "750e38c41eb19f08"
+},
+"/areas/chandlodiya/": {
+"date": "2026-12-03",
+"hash": "0b59815091841011"
+},
+"/areas/gandhinagar/": {
+"date": "2026-12-03",
+"hash": "1fe1f9325bcb280e"
+},
+"/areas/ghatlodia/": {
+"date": "2026-12-03",
+"hash": "8557bae7fa13a50a"
+},
+"/areas/gift-city/": {
+"date": "2026-12-03",
+"hash": "f6f2642efea5ba1b"
+},
+"/areas/gota/": {
+"date": "2026-12-03",
+"hash": "2ad45235a95f921c"
+},
+"/areas/infocity/": {
+"date": "2026-12-03",
+"hash": "0354f623791f9039"
+},
+"/areas/jagatpur/": {
+"date": "2026-12-03",
+"hash": "fdcc3c9dd30c0b61"
+},
+"/areas/khoraj/": {
+"date": "2026-12-03",
+"hash": "9adb14731bf09bf9"
+},
+"/areas/koba/": {
+"date": "2026-12-03",
+"hash": "01990c520ac28543"
+},
+"/areas/koteshwar/": {
+"date": "2026-11-16",
+"hash": "ad35caee64c86c76"
+},
+"/areas/koteshwar/wall-clock-repair/": {
+"date": "2026-11-16",
+"hash": "e667442fd452d364"
+},
+"/areas/koteshwar/watch-battery-replacement/": {
+"date": "2026-11-16",
+"hash": "35984f54942933f0"
+},
+"/areas/koteshwar/watch-repair/": {
+"date": "2026-11-16",
+"hash": "5d25ee6ef102f6df"
+},
+"/areas/koteshwar/watch-strap-replacement/": {
+"date": "2026-11-16",
+"hash": "720f04f0b9c05a19"
+},
+"/areas/kudasan/": {
+"date": "2026-12-03",
+"hash": "ac0cf80926436fb2"
+},
+"/areas/maninagar/": {
+"date": "2026-12-03",
+"hash": "61870630ed26b052"
+},
+"/areas/memnagar/": {
+"date": "2026-12-03",
+"hash": "2309c09054af7f9c"
+},
+"/areas/motera/": {
+"date": "2026-11-16",
+"hash": "27aafaf83c7c5d34"
+},
+"/areas/motera/wall-clock-repair/": {
+"date": "2026-11-16",
+"hash": "ef58c6cfb72b9bcb"
+},
+"/areas/motera/watch-battery-replacement/": {
+"date": "2026-11-16",
+"hash": "10ab5f68379699f9"
+},
+"/areas/motera/watch-repair/": {
+"date": "2026-11-16",
+"hash": "3802eeb0144e4496"
+},
+"/areas/motera/watch-strap-replacement/": {
+"date": "2026-11-16",
+"hash": "8f75cf0c89a0a0f3"
+},
+"/areas/naranpura/": {
+"date": "2026-12-03",
+"hash": "43b7a7940b5b8b64"
+},
+"/areas/naroda/": {
+"date": "2026-12-03",
+"hash": "b45e400e0c43af30"
+},
+"/areas/nava-vadaj/": {
+"date": "2026-12-03",
+"hash": "5e625f521b1d6730"
+},
+"/areas/navrangpura/": {
+"date": "2026-12-03",
+"hash": "b2e39ce05a142e32"
+},
+"/areas/new-ranip/": {
+"date": "2026-11-16",
+"hash": "45e1d0d37d792775"
+},
+"/areas/new-ranip/wall-clock-repair/": {
+"date": "2026-11-16",
+"hash": "c9b49798edd7b116"
+},
+"/areas/new-ranip/watch-battery-replacement/": {
+"date": "2026-11-16",
+"hash": "8e49b12e4114584d"
+},
+"/areas/new-ranip/watch-repair/": {
+"date": "2026-11-16",
+"hash": "31cf832fef532a24"
+},
+"/areas/new-ranip/watch-strap-replacement/": {
+"date": "2026-11-16",
+"hash": "9942909f22f65d1e"
+},
+"/areas/nigam-nagar/": {
+"date": "2026-11-16",
+"hash": "56564538ddb2bddb"
+},
+"/areas/nigam-nagar/wall-clock-repair/": {
+"date": "2026-11-16",
+"hash": "2bdbbd2096f0a465"
+},
+"/areas/nigam-nagar/watch-battery-replacement/": {
+"date": "2026-11-16",
+"hash": "3621bcc6763aaa39"
+},
+"/areas/nigam-nagar/watch-repair/": {
+"date": "2026-11-16",
+"hash": "343713f5e47d826c"
+},
+"/areas/nigam-nagar/watch-strap-replacement/": {
+"date": "2026-11-16",
+"hash": "51c03b00a4fb60e5"
+},
+"/areas/nikol/": {
+"date": "2026-12-03",
+"hash": "ee31984005775ca5"
+},
+"/areas/nirnay-nagar/": {
+"date": "2026-12-03",
+"hash": "1cbef0348baa86ae"
+},
+"/areas/ognaj/": {
+"date": "2026-12-03",
+"hash": "9594f5cd739e7e54"
+},
+"/areas/pethapur/": {
+"date": "2026-12-03",
+"hash": "62ea879662221d5f"
+},
+"/areas/randesan/": {
+"date": "2026-12-03",
+"hash": "ec01cacd798ba55e"
+},
+"/areas/ranip/": {
+"date": "2026-11-16",
+"hash": "cc2b3254a423ee30"
+},
+"/areas/ranip/wall-clock-repair/": {
+"date": "2026-11-16",
+"hash": "592ea595178e8458"
+},
+"/areas/ranip/watch-battery-replacement/": {
+"date": "2026-11-16",
+"hash": "8d31b21486e4ec5f"
+},
+"/areas/ranip/watch-repair/": {
+"date": "2026-11-16",
+"hash": "03a144a7f29e62c4"
+},
+"/areas/ranip/watch-strap-replacement/": {
+"date": "2026-11-16",
+"hash": "e3e2a16aed7da65b"
+},
+"/areas/raysan/": {
+"date": "2026-12-03",
+"hash": "37b72995fb8e6a1f"
+},
+"/areas/sabarmati/": {
+"date": "2026-11-16",
+"hash": "94ad15f60b4576b2"
+},
+"/areas/sabarmati/wall-clock-repair/": {
+"date": "2026-11-16",
+"hash": "e29d772b92a8bab6"
+},
+"/areas/sabarmati/watch-battery-replacement/": {
+"date": "2026-11-16",
+"hash": "b8614bd36ade3f98"
+},
+"/areas/sabarmati/watch-repair/": {
+"date": "2026-11-16",
+"hash": "2540ad67d0a6802c"
+},
+"/areas/sabarmati/watch-strap-replacement/": {
+"date": "2026-11-16",
+"hash": "3397d24b9cb91363"
+},
+"/areas/sargasan/": {
+"date": "2026-12-03",
+"hash": "f959e7cf27f0add1"
+},
+"/areas/satellite/": {
+"date": "2026-12-03",
+"hash": "278dfdf32bcb718a"
+},
+"/areas/science-city/": {
+"date": "2026-12-03",
+"hash": "bd4c1d955e6b3823"
+},
+"/areas/sector-21-gandhinagar/": {
+"date": "2026-12-03",
+"hash": "7fd3f6b7cafbaf10"
+},
+"/areas/sola/": {
+"date": "2026-12-03",
+"hash": "86229e613857e334"
+},
+"/areas/sughad/": {
+"date": "2026-11-16",
+"hash": "384d5917f667c239"
+},
+"/areas/sughad/wall-clock-repair/": {
+"date": "2026-11-16",
+"hash": "8947bdac75574475"
+},
+"/areas/sughad/watch-battery-replacement/": {
+"date": "2026-11-16",
+"hash": "ac69c0c87d01c02c"
+},
+"/areas/sughad/watch-repair/": {
+"date": "2026-11-16",
+"hash": "33547d0cce0e3251"
+},
+"/areas/sughad/watch-strap-replacement/": {
+"date": "2026-11-16",
+"hash": "a1f9f6e3f9833aa5"
+},
+"/areas/tapovan-circle/": {
+"date": "2026-11-16",
+"hash": "be1a4852eaee67b1"
+},
+"/areas/tapovan-circle/wall-clock-repair/": {
+"date": "2026-11-16",
+"hash": "b0900973137bf941"
+},
+"/areas/tapovan-circle/watch-battery-replacement/": {
+"date": "2026-11-16",
+"hash": "1f9804b47d748875"
+},
+"/areas/tapovan-circle/watch-repair/": {
+"date": "2026-11-16",
+"hash": "13015378a40752cc"
+},
+"/areas/tapovan-circle/watch-strap-replacement/": {
+"date": "2026-11-16",
+"hash": "0995def29b2cefdd"
+},
+"/areas/thaltej/": {
+"date": "2026-12-03",
+"hash": "485348432e193634"
+},
+"/areas/tragad/": {
+"date": "2026-11-16",
+"hash": "ebb672200169620f"
+},
+"/areas/tragad/wall-clock-repair/": {
+"date": "2026-11-16",
+"hash": "71b35af980b3e2c1"
+},
+"/areas/tragad/watch-battery-replacement/": {
+"date": "2026-11-16",
+"hash": "b912764f386a8aa9"
+},
+"/areas/tragad/watch-repair/": {
+"date": "2026-11-16",
+"hash": "fb9d51c38c1d33f6"
+},
+"/areas/tragad/watch-strap-replacement/": {
+"date": "2026-11-16",
+"hash": "3718943390dfdb7d"
+},
+"/areas/usmanpura/": {
+"date": "2026-12-03",
+"hash": "8dc7948cce7e4bb8"
+},
+"/areas/uvarsad/": {
+"date": "2026-12-03",
+"hash": "c2c6fd60a5de290e"
+},
+"/areas/vadaj/": {
+"date": "2026-12-03",
+"hash": "27bb8d85fb611c0c"
+},
+"/areas/vaishno-devi-circle/": {
+"date": "2026-12-03",
+"hash": "418c9436af2e9b65"
+},
+"/areas/vastral/": {
+"date": "2026-12-03",
+"hash": "c1def76185df6002"
+},
+"/areas/vastrapur/": {
+"date": "2026-12-03",
+"hash": "29d93d3c09491cb2"
+},
+"/areas/vavol/": {
+"date": "2026-12-03",
+"hash": "a74307d797773dbd"
+},
+"/areas/visat/": {
+"date": "2026-11-16",
+"hash": "01acd6b1e67849c0"
+},
+"/areas/visat/wall-clock-repair/": {
+"date": "2026-11-16",
+"hash": "e54d6ff61436a4f9"
+},
+"/areas/visat/watch-battery-replacement/": {
+"date": "2026-11-16",
+"hash": "3a57d138638f1c08"
+},
+"/areas/visat/watch-repair/": {
+"date": "2026-11-16",
+"hash": "8c7ec6d2fdc3a78b"
+},
+"/areas/visat/watch-strap-replacement/": {
+"date": "2026-11-16",
+"hash": "554dbc5e851b3507"
+},
+"/areas/zundal/": {
+"date": "2026-11-16",
+"hash": "ac590deba533bbfe"
+},
+"/areas/zundal/wall-clock-repair/": {
+"date": "2026-11-16",
+"hash": "22de0d7d88a16d51"
+},
+"/areas/zundal/watch-battery-replacement/": {
+"date": "2026-11-16",
+"hash": "a7aa44544378f342"
+},
+"/areas/zundal/watch-repair/": {
+"date": "2026-11-16",
+"hash": "b3d132cbebcb44ff"
+},
+"/areas/zundal/watch-strap-replacement/": {
+"date": "2026-11-16",
+"hash": "7ba461c897501d7a"
+},
+"/brands/": {
+"date": "2026-11-16",
+"hash": "578bf17f5333767c"
+},
+"/brands/ajanta/": {
+"date": "2026-12-03",
+"hash": "71fcd010daaec414"
+},
+"/brands/ajanta/clocks/": {
+"date": "2026-11-16",
+"hash": "50ab9ce0d89e6b04"
+},
+"/brands/ajanta/service/": {
+"date": "2026-12-03",
+"hash": "b50695bc842ca0b4"
+},
+"/brands/casio/": {
+"date": "2026-12-03",
+"hash": "ebf8af863da75f32"
+},
+"/brands/citizen/": {
+"date": "2026-12-03",
+"hash": "7bfcf48318136267"
+},
+"/brands/fastrack/": {
+"date": "2026-12-03",
+"hash": "44c0912af848e47a"
+},
+"/brands/fastrack/service/": {
+"date": "2026-12-03",
+"hash": "fc5783bafb5e9e81"
+},
+"/brands/fastrack/watches/": {
+"date": "2026-11-16",
+"hash": "369ebd15a882d7a7"
+},
+"/brands/fossil/": {
+"date": "2026-12-03",
+"hash": "28599f62a19679be"
+},
+"/brands/hmt/": {
+"date": "2026-12-03",
+"hash": "98015f6f1ee96a1b"
+},
+"/brands/lamex/": {
+"date": "2026-12-03",
+"hash": "be9c0a3ab72c4633"
+},
+"/brands/lamex/service/": {
+"date": "2026-12-03",
+"hash": "1d0f8a21b39b09c6"
+},
+"/brands/lamex/watches/": {
+"date": "2026-11-16",
+"hash": "db78355e57015171"
+},
+"/brands/maxima/": {
+"date": "2026-12-03",
+"hash": "507432d8118d7289"
+},
+"/brands/maxima/service/": {
+"date": "2026-12-03",
+"hash": "828819bad4bffc8e"
+},
+"/brands/maxima/watches/": {
+"date": "2026-11-16",
+"hash": "7cc3603094726f3c"
+},
+"/brands/seiko/": {
+"date": "2026-12-03",
+"hash": "820169cc66593467"
+},
+"/brands/sonata/": {
+"date": "2026-12-03",
+"hash": "a5346bce3df914dc"
+},
+"/brands/sonata/service/": {
+"date": "2026-12-03",
+"hash": "fda63d8a9715dca4"
+},
+"/brands/sonata/watches/": {
+"date": "2026-11-16",
+"hash": "7bbe4e53e1d9ea9c"
+},
+"/brands/timex/": {
+"date": "2026-12-03",
+"hash": "792759a0599182a4"
+},
+"/brands/timex/service/": {
+"date": "2026-12-03",
+"hash": "2b757f6ad8537996"
+},
+"/brands/timex/watches/": {
+"date": "2026-11-16",
+"hash": "77ed7837379989b1"
+},
+"/brands/titan/": {
+"date": "2026-12-03",
+"hash": "c018379da32fa45c"
+},
+"/brands/titan/service/": {
+"date": "2026-12-03",
+"hash": "42c83c48cfa8a7ff"
+},
+"/brands/titan/watches/": {
+"date": "2026-11-16",
+"hash": "8872df35aaddbce9"
+},
+"/contact/": {
+"date": "2026-11-16",
+"hash": "cc2c81668edc05d7"
+},
+"/faq/": {
+"date": "2026-12-03",
+"hash": "f5a72766e5a08017"
+},
+"/guides/": {
+"date": "2026-11-16",
+"hash": "ea941bdbd6e94931"
+},
+"/guides/coin-cell-battery-codes-explained/": {
+"date": "2026-11-16",
+"hash": "edc8fb665f5ae7e8"
+},
+"/guides/how-often-to-change-watch-battery/": {
+"date": "2026-11-16",
+"hash": "be0d502e2986c306"
+},
+"/guides/quartz-vs-automatic-watches/": {
+"date": "2026-11-16",
+"hash": "440ef733b5d2fa35"
+},
+"/guides/wall-clock-buying-guide/": {
+"date": "2026-11-16",
+"hash": "1e11e37d61be34fc"
+},
+"/guides/watch-care-tips/": {
+"date": "2026-11-16",
+"hash": "e3ae521f0cf00b54"
+},
+"/guides/watch-gift-ideas/": {
+"date": "2026-11-16",
+"hash": "125f25f888d2f078"
+},
+"/guides/watch-stopped-working-what-to-do/": {
+"date": "2026-11-16",
+"hash": "793a59798049beda"
+},
+"/guides/watch-strap-size-guide/": {
+"date": "2026-11-16",
+"hash": "0606acb22a7c9209"
+},
+"/guides/watch-water-resistance-explained/": {
+"date": "2026-11-16",
+"hash": "dcf34471e1954d84"
+},
+"/guides/which-battery-does-my-car-key-use/": {
+"date": "2026-11-16",
+"hash": "e312acd3d95aa00b"
+},
+"/services/": {
+"date": "2026-11-16",
+"hash": "48201aa30d99b620"
+},
+"/services/car-key-battery-replacement/": {
+"date": "2026-12-03",
+"hash": "a0d0a3b159ab4503"
+},
+"/services/coin-cell-batteries/": {
+"date": "2026-11-16",
+"hash": "825464436428dcb8"
+},
+"/services/gift-watches/": {
+"date": "2026-12-03",
+"hash": "a16d40032c8d60c2"
+},
+"/services/remote-batteries/": {
+"date": "2026-11-16",
+"hash": "70507c7c1fc038cd"
+},
+"/services/smartwatch-straps/": {
+"date": "2026-12-03",
+"hash": "ab7334916fd81489"
+},
+"/services/wall-clock-repair/": {
+"date": "2026-12-03",
+"hash": "af1d3043f646eac3"
+},
+"/services/wall-clocks/": {
+"date": "2026-12-03",
+"hash": "08ea6cd8de23604e"
+},
+"/services/watch-accessories/": {
+"date": "2026-11-16",
+"hash": "2ac566cbde4cf6d7"
+},
+"/services/watch-battery-replacement/": {
+"date": "2026-12-03",
+"hash": "083d983664c9b656"
+},
+"/services/watch-chain-replacement/": {
+"date": "2026-12-03",
+"hash": "29b5fe595f0d0f01"
+},
+"/services/watch-glass-replacement/": {
+"date": "2026-12-03",
+"hash": "c63c7cf5043dbcda"
+},
+"/services/watch-movement-replacement/": {
+"date": "2026-12-03",
+"hash": "de66e6ff67035f0e"
+},
+"/services/watch-repair/": {
+"date": "2026-12-03",
+"hash": "0b0a99c5fe686854"
+},
+"/services/watch-servicing/": {
+"date": "2026-12-03",
+"hash": "bd910173c9f599ad"
+},
+"/services/watch-strap-replacement/": {
+"date": "2026-12-03",
+"hash": "ae7bb0e86ab7ec18"
+},
+"/services/wrist-watches/": {
+"date": "2026-11-16",
+"hash": "8cc47014ba16ac70"
+}
+}

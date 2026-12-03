@@ -5,6 +5,7 @@ Usage:  python3 src/build.py
 Output: ./public  (deploy this folder to Vercel / Netlify / GitHub Pages / any host)
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -42,7 +43,53 @@ def has_combo(a):
     """Area+service pages exist for neighbouring areas (Chandkheda itself is covered by /services/)."""
     return a["tier"] == 1 and a["slug"] != B["locality"].lower()
 
-PAGES = []  # (path, priority) for sitemap
+PAGES = []  # (path, priority, lastmod) for sitemap
+
+# Each page's "last modified" date changes only when what a visitor reads changes (title, description or
+# the <main> content), not on every rebuild. src/lastmod.json remembers a fingerprint and date per page.
+LASTMOD_FILE = os.path.join(SRC, "lastmod.json")
+LASTMOD_TOKEN = "@@LASTMOD@@"  # placeholder in the page, swapped for the page's own date once it is known
+_ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+_HREF = re.compile(r'\shref="[^"]*"')
+
+
+def fingerprint(doc):
+    """Short hash of a page's title, meta description and <main>. Dates and link addresses are ignored."""
+    parts = []
+    for pattern in (r"<title>(.*?)</title>", r'<meta name="description" content="(.*?)">', r'<main id="main">(.*?)</main>'):
+        m = re.search(pattern, doc, re.S)
+        parts.append(m.group(1) if m else "")
+    text = "\x00".join(parts).replace(LASTMOD_TOKEN, "")
+    text = _HREF.sub("", _ISO_DATE.sub("", text))  # a changed link address alone isn't a content update
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def _load_lastmod():
+    try:
+        with open(LASTMOD_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
+
+
+LASTMOD = _load_lastmod()
+LASTMOD_SEEN = set()
+
+
+def lastmod_for(path, doc):
+    h = fingerprint(doc)
+    rec = LASTMOD.get(path)
+    if not rec or rec["hash"] != h:
+        rec = LASTMOD[path] = {"hash": h, "date": TODAY}
+    LASTMOD_SEEN.add(path)
+    return rec["date"]
+
+
+def save_lastmod():
+    keep = {p: LASTMOD[p] for p in sorted(LASTMOD_SEEN)}
+    with open(LASTMOD_FILE, "w", encoding="utf-8") as f:
+        json.dump(keep, f, indent=0, sort_keys=True)
+        f.write("\n")
 
 
 def e(s):
@@ -82,6 +129,18 @@ SVC_ICON = {
     "car-key-battery-replacement": "battery", "watch-chain-replacement": "strap", "watch-movement-replacement": "tool",
     "smartwatch-straps": "strap", "remote-batteries": "battery", "coin-cell-batteries": "battery",
 }
+
+
+PHOTO_NOTE = ("Not sure we can fix it? WhatsApp a photo before you come and we'll tell you whether we can do the job, "
+              "so your trip isn't wasted.")
+
+
+def wa_photo_btn(item, topic=None, area=None):
+    """WhatsApp button that asks for a photo first. The pre-filled text names the page, so the shop sees where it came from."""
+    origin = f"I am from {area}. " if area else ""
+    about = f" ({topic})" if topic else ""
+    msg = f"Hello Jay Santoshi Watch, {origin}I'm sending a photo of my {item}{about}. Can you do this job?"
+    return f'<a class="btn btn-wa" href="{e(wa_link(msg))}" rel="noopener" target="_blank">{icon("wa", 18)} WhatsApp a photo first</a>'
 
 
 def icon(name, size=22):
@@ -208,7 +267,7 @@ def footer():
 <p>{e(B["street"])},<br>{e(B["landmark"])},<br>{e(B["locality"])}, {e(B["city"])}, {e(B["region"])} {e(B["postal"])}</p>
 <p><a href="tel:{B["phone"]}">{e(B["phone_display"])}</a><br><a href="tel:{B["phone2"]}">{e(B["phone2_display"])}</a><br><a href="{e(wa_link())}" rel="noopener" target="_blank">WhatsApp {e(B["phone2_display"])}</a></p>
 <p>{e(B["hours_display"])}</p>
-<p><a href="{e(B["maps_url"])}" rel="noopener" target="_blank">★ {B["rating"]} on Google ({B["review_count"]}+ reviews)</a></p></div>
+<p><a href="{e(B["maps_url"])}" rel="noopener" target="_blank">★ {B["rating"]} on Google ({B["review_count"]}+ reviews)</a> · <a href="{e(B["write_review_url"])}" rel="noopener" target="_blank">Write a review</a></p></div>
 <div><h3>Services</h3><ul>{svc_links}</ul></div>
 <div><h3>Areas</h3><ul>{area_links}</ul></div>
 <div><h3>More</h3><ul>{more}</ul></div>
@@ -218,7 +277,7 @@ def footer():
 <nav class="bar" aria-label="Quick contact">
 <a href="tel:{B["phone"]}">{icon("phone")}Call</a>
 <a class="wa" href="{e(wa_link())}" rel="noopener" target="_blank">{icon("wa")}WhatsApp</a>
-<a href="{e(B["maps_url"])}" rel="noopener" target="_blank">{icon("pin")}Directions</a>
+<a href="{e(B["directions_url"])}" rel="noopener" target="_blank">{icon("pin")}Directions</a>
 </nav>"""
 
 
@@ -244,7 +303,7 @@ def cta_block(title="Visit or contact us", text=None):
 <div><h2 style="margin-top:0">{e(title)}</h2><p>{e(text)}</p>
 <div class="btns"><a class="btn btn-dark" href="tel:{B["phone"]}">{icon("phone", 18)} Call {e(B["phone_display"])}</a>
 <a class="btn btn-wa" href="{e(wa_link())}" rel="noopener" target="_blank">{icon("wa", 18)} WhatsApp</a>
-<a class="btn btn-gold" href="{e(B["maps_url"])}" rel="noopener" target="_blank">{icon("pin", 18)} Get directions</a></div></div>
+<a class="btn btn-gold" href="{e(B["directions_url"])}" rel="noopener" target="_blank">{icon("pin", 18)} Get directions</a></div></div>
 {nap_card()}
 </div></section>"""
 
@@ -405,10 +464,12 @@ document.addEventListener("click", function (ev) {{
   var h = a.getAttribute("href"), name = null;
   if (h.indexOf("tel:") === 0) name = "call_click";
   else if (h.indexOf("https://wa.me/") === 0) name = "whatsapp_click";
-  else if (/google\\.com\\/maps/.test(h)) name = /review|★/i.test(a.textContent) ? "reviews_click" : "directions_click";
+  else if (h.indexOf("g.page/r/") > -1) name = "write_review_click";
+  else if (h.indexOf("/maps/dir/") > -1) name = "directions_click";
+  else if (/google\\.com\\/maps/.test(h)) name = /review|★/i.test(a.textContent) ? "reviews_click" : "map_click";
   if (!name) return;
   var where = a.closest(".bar") ? "sticky_bar" : a.closest(".hdr, .top") ? "header" : a.closest(".ftr") ? "footer" : "page";
-  gtag("event", name, {{ link_location: where, link_url: h.slice(0, 100) }});
+  gtag("event", name, {{ link_location: where, link_text: (a.textContent || "").trim().slice(0, 50), link_url: h.slice(0, 100) }});
 }});
 </script>"""
 
@@ -420,7 +481,7 @@ def page(path, title, description, body, schema=None, crumbs=None, og_type="webs
         graph.append(website_schema())
     graph.append({"@type": "WebPage", "@id": canonical + "#webpage", "url": canonical, "name": title,
                   "description": description, "inLanguage": "en-IN", "isPartOf": {"@id": SITE_URL + "/#website"},
-                  "about": {"@id": BIZ_ID}, "dateModified": TODAY})
+                  "about": {"@id": BIZ_ID}, "dateModified": LASTMOD_TOKEN})
     if crumbs:
         graph.append(crumbs_schema(crumbs))
     graph += schema or []
@@ -464,8 +525,9 @@ def page(path, title, description, body, schema=None, crumbs=None, og_type="webs
 </body>
 </html>
 """
-    write(path, doc)
-    PAGES.append((path, priority))
+    date = lastmod_for(path, doc)
+    write(path, doc.replace(LASTMOD_TOKEN, date))
+    PAGES.append((path, priority, date))
 
 
 def write(path, content):
@@ -487,7 +549,7 @@ def area_reach(a):
     if a["tier"] == 2:
         return (f"From {a['name']} ({lm}), we're a short drive away in Chandkheda. Head towards the Visat–Sabarmati "
                 f"Highway and look for Swapna Shilp Complex in Nigam Nagar, near ONGC. Use the Directions button for live "
-                f"Google Maps directions from where you are.")
+                f"Google Maps directions from where you are. Not sure we can fix it? WhatsApp us a photo before you set off.")
     return (f"{a['name']} is across the city from Chandkheda, but many customers make the trip for honest advice and fair "
             f"prices. Call or WhatsApp us before you come, so we can confirm a part or strap is in stock and your visit "
             f"isn't wasted.")
@@ -548,10 +610,11 @@ def build_home():
 <h1>Watch Shop &amp; Watch Repair in Chandkheda, Ahmedabad</h1>
 <p class="lead">{e(B["name"])}: quick watch battery replacement, honest watch and wall clock repairs, new straps and chains, and Titan, Sonata, Fastrack, Timex, Maxima, Lamex watches and Ajanta clocks at fair prices. In Nigam Nagar, near ONGC.</p>
 <div class="meta"><span class="chip"><span class="stars">★★★★★</span> {B["rating"]}/5 · {B["review_count"]}+ Google reviews</span>
-<span class="chip">{icon("clock", 16)} {e(B["hours_display"])}</span><span class="chip">{icon("pin", 16)} Nigam Nagar, Chandkheda</span><span class="chip">{icon("tag", 16)} Authorised Titan dealer</span></div>
+<span class="chip">{icon("tool", 16)} Battery while you wait · price told first</span>
+<span class="chip">{icon("clock", 16)} {e(B["hours_display"])}</span><span class="chip">{icon("tag", 16)} Authorised Titan dealer</span></div>
 <div class="btns"><a class="btn btn-gold" href="tel:{B["phone"]}">{icon("phone", 18)} Call {e(B["phone_display"])}</a>
 <a class="btn btn-wa" href="{e(wa_link())}" rel="noopener" target="_blank">{icon("wa", 18)} WhatsApp us</a>
-<a class="btn btn-line" href="{e(B["maps_url"])}" rel="noopener" target="_blank">{icon("pin", 18)} Directions</a></div>
+<a class="btn btn-line" href="{e(B["directions_url"])}" rel="noopener" target="_blank">{icon("pin", 18)} Directions</a></div>
 </div>{hero_video()}</div></section>
 <section><div class="wrap">{answer_box(summary, "About us in one paragraph")}
 <p class="local">ચાંદખેડામાં ઘડિયાળની દુકાન અને ઘડિયાળ રિપેર · चांदखेड़ा में घड़ी की दुकान और घड़ी रिपेयर</p></div></section>
@@ -572,8 +635,8 @@ def build_home():
 {faq_html(faqs)}
 <section><div class="wrap two"><div>{map_embed()}</div>{nap_card()}</div></section>"""
     page("/", f"{B['name']} | Watch Shop & Watch Repair in Chandkheda, Ahmedabad",
-         f"Watch shop & repair in Chandkheda, Ahmedabad: battery replacement, watch & clock repair, straps, glass. "
-         f"Rated {B['rating']}★ ({B['review_count']}+ reviews). Call {B['phone_display']}.",
+         f"Watch shop & watch/clock repair in Chandkheda, Ahmedabad: batteries changed while you wait, price told before "
+         f"any work. Rated {B['rating']}★ ({B['review_count']}+ reviews).",
          body, schema=[faq_schema(faqs), video_schema()], priority="1.0",
          head_extra=f'\n<link rel="preload" as="image" href="{VIDEO_POSTER}" fetchpriority="high">')
 
@@ -634,11 +697,18 @@ def build_service(s):
         guides = "<h2>Helpful guides</h2><ul>" + "".join(f'<li><a href="/guides/{g["slug"]}/">{e(g["title"])}</a></li>' for g in related_guides) + "</ul>"
     others = service_cards([x for x in SERVICES if x["slug"] != s["slug"]][:6])
     faqs = s["faqs"]
-    title_kw = f"{s['name']} in Chandkheda, Ahmedabad"
+    title_kw = s.get("title", f"{s['name']} in Chandkheda, Ahmedabad")
+    if s["kind"] == "repair":
+        item = "car key" if s["slug"].startswith("car-key") else "clock" if "clock" in s["slug"] else "watch"
+        wa_btn = wa_photo_btn(item, s["name"])
+        photo_note = f'<p class="note">{e(PHOTO_NOTE)}</p>'
+    else:
+        wa_btn = f'<a class="btn btn-wa" href="{e(wa_link("Hello, I want to ask about " + s["name"]))}" rel="noopener" target="_blank">{icon("wa", 18)} WhatsApp</a>'
+        photo_note = ""
     body = f"""<div class="wrap page-head"><h1>{e(title_kw)}</h1>
 <p class="lead">{e(s["short"])}</p>
 <div class="btns"><a class="btn btn-dark" href="tel:{B["phone"]}">{icon("phone", 18)} Call {e(B["phone_display"])}</a>
-<a class="btn btn-wa" href="{e(wa_link("Hello, I want to ask about " + s["name"]))}" rel="noopener" target="_blank">{icon("wa", 18)} WhatsApp</a></div></div>
+{wa_btn}</div>{photo_note}</div>
 <section><div class="wrap prose">{answer_box(f"{B['name']} offers {s['name'].lower()} at {full_address()}. {s['short']} Open {HOURS}.")}
 {intro}<p class="local">{e(s["local"])}</p></div></section>
 <section class="alt"><div class="wrap"><h2 style="margin-top:0">What's included</h2>{ticks(s["includes"])}{steps}</div></section>
@@ -651,8 +721,8 @@ def build_service(s):
 <div class="prose">{guides}</div></div></section>
 <section class="alt"><div class="wrap"><h2 style="margin-top:0">Other services</h2>{others}</div></section>
 {cta_block()}"""
-    page(path, f"{s['name']} in Chandkheda, Ahmedabad | {B['name']}",
-         svc_desc(s),
+    page(path, f"{title_kw} | {B['name']}",
+         s.get("desc") or svc_desc(s),
          body, schema=[service_schema(s, path=path), faq_schema(faqs)], crumbs=crumbs, priority="0.9")
 
 
@@ -675,11 +745,17 @@ def build_area(a, i):
     near = [AREA[s] for s in a["near"] if s in AREA]
     faqs = area_faqs(a)
     lms = ", ".join(a["landmarks"])
+    if a["tier"] == 1:
+        wa_area_btn = f'<a class="btn btn-wa" href="{e(wa_link("Hello, I am from " + a["name"] + ". I have a query about"))}" rel="noopener" target="_blank">{icon("wa", 18)} WhatsApp</a>'
+        area_note = ""
+    else:
+        wa_area_btn = wa_photo_btn("watch or clock", area=a["name"])
+        area_note = f'<p class="note">{e(PHOTO_NOTE)}</p>'
     body = f"""<div class="wrap page-head"><h1>Watch Shop &amp; Watch Repair in {e(place(a))}</h1>
 <p class="lead">{e(area_intro(a, i))}</p>
 <div class="btns"><a class="btn btn-dark" href="tel:{B["phone"]}">{icon("phone", 18)} Call {e(B["phone_display"])}</a>
-<a class="btn btn-wa" href="{e(wa_link("Hello, I am from " + a["name"] + ". I have a query about"))}" rel="noopener" target="_blank">{icon("wa", 18)} WhatsApp</a>
-<a class="btn btn-gold" href="{e(B["maps_url"])}" rel="noopener" target="_blank">{icon("pin", 18)} Directions</a></div></div>
+{wa_area_btn}
+<a class="btn btn-gold" href="{e(B["directions_url"])}" rel="noopener" target="_blank">{icon("pin", 18)} Directions</a></div>{area_note}</div>
 <section><div class="wrap prose">{answer_box(f"The nearest {B['name']} shop for {a['name']} customers is at {full_address()}. Open {HOURS}. Phone {B['phone_display']}.")}
 <h2>Getting here from {e(a["name"])}</h2><p>{e(area_reach(a))}</p>
 {photo("storefront", cls="photo photo-side")}
@@ -778,7 +854,7 @@ def build_brand_hub(b):
              f'<div class="card"><div class="ico">{icon("tag")}</div><h3><a href="{sales}">Buy {e(noun)}</a></h3>'
              f'<p>{e(", ".join(info["styles"][:3]))}. {e(info.get("price", "Call or WhatsApp for prices."))}</p></div>'
              f'<div class="card"><div class="ico">{icon("tool")}</div><h3><a href="{service}">{e(b["name"])} {"repair" if clock else "watch repair & battery"}</a></h3>'
-             f'<p>{"Movement replacement, hands and check-ups" if clock else "Battery, strap, chain, glass and everyday repairs"}. Call for price.</p></div></div>')
+             f'<p>{"Movement replacement, hands and check-ups" if clock else "Battery, strap, chain, glass and everyday repairs"}. Price told before any work.</p></div></div>')
     faqs = [
         (f"Where can I buy {noun.lower() if clock else b['name'] + ' watches'} in Chandkheda?",
          f"At {B['name']}, {full_address()}" + (f", an authorised {b['name']} dealer." if dealer else ".")),
@@ -874,25 +950,51 @@ def build_brand_service(b):
     if BRAND_SALES.get(b["slug"], {}).get("dealer"):
         faqs.append((f"I bought my {b['name']} watch from you. Is the problem covered by warranty?",
                      "Bring the watch with its warranty card and we'll check it and tell you whether it should go to the brand's service centre."))
-    title = (f"{b['name']} Repair in Chandkheda, Ahmedabad" if clock
-             else f"{b['name']} Watch Repair & Battery Replacement in Chandkheda, Ahmedabad")
+    dealer = BRAND_SALES.get(b["slug"], {}).get("dealer")
+    cname = b["name"].replace("Clocks", "Clock")
+    title = (f"{cname} Service & Repair in Ahmedabad (Chandkheda)" if clock
+             else f"{b['name']} Watch Service & Repair in Ahmedabad (Chandkheda)")
+    if clock:
+        desc = (f"Independent {cname.split()[0]} clock repair in Chandkheda, Ahmedabad: movement (machine) replacement, hands and "
+                f"check-ups. Price told before any work. Rated {B['rating']}★.")
+    elif dealer:
+        desc = (f"{b['name']} batteries, straps, chains and glass in Chandkheda, Ahmedabad, usually while you wait. "
+                f"Authorised {b['name']} dealer; repairs by our own team.")
+    else:
+        desc = (f"Independent {b['name']} watch service in Chandkheda, Ahmedabad: battery, strap, chain and glass, "
+                f"usually while you wait. Price told before any work. Rated {B['rating']}★.")
+    who = (f"{B['name']} is an authorised {b['name']} dealer in Chandkheda, Ahmedabad. Repairs are done by our own team, "
+           f"not by {b['name']}'s service centre." if dealer else
+           f"{B['name']} is an independent watch and clock shop in Chandkheda, Ahmedabad, not the {b['name']} service centre.")
+    if clock:
+        answer = (f"{who} Bring your {cname.split()[0]} clock here for movement (machine) replacement, "
+                  f"hands and check-ups, often keeping the original dial and frame. You're told the price before any work starts. Open {HOURS}.")
+    else:
+        answer = (f"{who} Bring your {noun} here for batteries, straps, chains, glass and out-of-warranty repairs: small jobs are "
+                  f"usually done while you wait, and you're told the price before any work starts. Warranty claims go to "
+                  f"{b['name']}'s authorised service centre. Open {HOURS}.")
+    why = ([("Small jobs such as batteries and straps are usually done while you wait" if not clock
+             else "Movement replacement that often keeps your original dial and frame"),
+            "We check it in front of you and tell you the price before starting",
+            f"Open every day, {HOURS.replace('daily, ', '')}",
+            f"Rated {B['rating']}★ by {B['review_count']}+ customers on Google"])
     svc_links = service_cards([SVC[x] for x in (["wall-clock-repair", "wall-clocks"] if clock else
                                                 ["watch-battery-replacement", "watch-repair", "watch-strap-replacement", "watch-glass-replacement"])])
     buy = (f'<p>Looking for a new one? <a href="{sales}">Buy {e(b["name"])} at our shop →</a></p>' if sales else "")
     body = f"""<div class="wrap page-head"><h1>{e(title)}</h1><p class="lead">{e(b["note"])}</p>
-<div class="btns"><a class="btn btn-dark" href="tel:{B["phone"]}">{icon("phone", 18)} Call for price</a>
-<a class="btn btn-wa" href="{e(wa_link("Hi, I need " + noun + " repair/battery"))}" rel="noopener" target="_blank">{icon("wa", 18)} WhatsApp</a></div></div>
-<section><div class="wrap prose">{answer_box(f"Bring your {noun} to {B['name']}, {full_address()}. We handle {'movement replacement and repairs' if clock else 'batteries, straps, glass and everyday repairs'}, usually quickly. Call for price. Open {HOURS}.")}
+<div class="btns"><a class="btn btn-dark" href="tel:{B["phone"]}">{icon("phone", 18)} Call {e(B["phone_display"])}</a>
+{wa_photo_btn("clock" if clock else noun, b["name"] + " service")}</div><p class="note">{e(PHOTO_NOTE)}</p></div>
+<section><div class="wrap prose">{answer_box(answer)}
+<h2>Why customers bring their {e(cname if clock else b["name"])} here</h2>{ticks(why)}
 <h2>{e(noun)} services</h2>{ticks(items)}
-<h2>Price</h2><p>Call {e(B["phone_display"])} for a price. We always check the {"clock" if clock else "watch"} and tell you the cost before starting any work.</p>
+<h2>Price told before any work</h2><p>We check the {"clock" if clock else "watch"} in front of you and tell you the cost before starting. Not sure what it needs? WhatsApp a photo to {e(B["phone2_display"])}.</p>
 <h2>What goes to the brand service centre</h2>{ticks(brand_centre)}{buy}
 <p class="note">{e(brand_disclaimer(b))}</p></div></section>
 <section class="alt"><div class="wrap"><h2 style="margin-top:0">How it works</h2><ol class="steps">{"".join(f"<li><strong>{e(t)}</strong><br>{e(d)}</li>" for t, d in STEPS_REPAIR)}</ol></div></section>
 {reviews_section([REVIEW_FOR.get(b["slug"], 1 if clock else 0)], "From our Google reviews")}
 <section class="alt"><div class="wrap"><h2 style="margin-top:0">Related services</h2>{svc_links}</div></section>
 {faq_html(faqs)}{cta_block()}"""
-    page(service, f"{title} | {B['name']}",
-         f"{noun} repair, battery & straps in Chandkheda, Ahmedabad at {B['name']}. Call for price. Rated {B['rating']}★. Call {B['phone_display']}.",
+    page(service, f"{title} | {B['name']}", desc,
          body, schema=[faq_schema(faqs), {"@type": "Service", "name": title, "serviceType": f"{b['name']} repair",
                                           "provider": {"@id": BIZ_ID}, "brand": {"@type": "Brand", "name": b["name"]},
                                           "areaServed": {"@type": "City", "name": B["city"]}, "url": SITE_URL + service}],
@@ -934,10 +1036,10 @@ def build_guide(g):
     rel = service_cards([SVC[x] for x in g["related"]])
     article = {"@type": "Article", "headline": g["title"], "description": g["description"],
                "author": {"@id": BIZ_ID}, "publisher": {"@id": BIZ_ID}, "datePublished": "2026-10-27",
-               "dateModified": TODAY, "mainEntityOfPage": SITE_URL + path, "image": SITE_URL + "/og-image.jpg",
+               "dateModified": LASTMOD_TOKEN, "mainEntityOfPage": SITE_URL + path, "image": SITE_URL + "/og-image.jpg",
                "inLanguage": "en-IN"}
     body = f"""<div class="wrap page-head"><h1>{e(g["title"])}</h1><p class="lead">{e(g["description"])}</p>
-<p class="note">By {e(B["name"])}, Chandkheda, Ahmedabad · Updated {TODAY}</p></div>
+<p class="note">By {e(B["name"])}, Chandkheda, Ahmedabad · Updated {LASTMOD_TOKEN}</p></div>
 <section><article class="wrap prose">{answer_box(g["answer"], "Short answer")}{sections}</article></section>
 {faq_html(g["faqs"])}
 <section class="alt"><div class="wrap"><h2 style="margin-top:0">Need help with your watch?</h2>{rel}</div></section>{cta_block()}"""
@@ -1003,6 +1105,24 @@ def build_faq():
          body, schema=[faq_schema(allfaqs)], crumbs=crumbs, priority="0.7")
 
 
+def build_review_redirect():
+    """/review/ forwards to Google's "write a review" form: a short, stable link for a QR card at the counter."""
+    url = e(B["write_review_url"])
+    write("/review/", f"""<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Review {e(B["name"])} on Google</title>
+<meta http-equiv="refresh" content="0; url={url}">
+<script>location.replace("{url}");</script>
+</head>
+<body><p>Opening Google reviews for {e(B["name"])}… <a href="{url}">Tap here if it doesn't open</a>.</p></body>
+</html>
+""")
+
+
 def build_404():
     body = f"""<div class="wrap page-head" style="padding:48px 16px"><h1>Page not found</h1>
 <p class="lead">Sorry, that page doesn't exist. Try one of these:</p>
@@ -1024,7 +1144,7 @@ def build_404():
 # ---------------------------------------------------------------------------
 
 def build_sitemap():
-    urls = "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for p, pr in PAGES)
+    urls = "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority></url>\n" for p, pr, lm in PAGES)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 
 
@@ -1053,7 +1173,9 @@ def build_llms():
 - Phone: {B['phone_display']} / {B['phone2_display']} (WhatsApp: {B['phone2_display']})
 - Hours: {B['hours_display']} (may change on festivals)
 - Google Maps: {B['maps_url']}
-- Independent shop, not an authorised service centre of any brand.
+- Independent shop, not an authorised service centre of any brand. Authorised Titan dealer for sales.
+- Does not repair smartwatches (sells and fits smartwatch straps only).
+- Write a Google review: {B['write_review_url']}
 - Languages: Gujarati, Hindi, English
 
 ## Services
@@ -1174,10 +1296,12 @@ def main():
     build_contact()
     build_faq()
     build_404()
+    build_review_redirect()
     build_static()
     build_sitemap()
     build_robots()
     build_llms()
+    save_lastmod()
     print(f"Built {len(PAGES)} pages into {OUT}")
 
 
