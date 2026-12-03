@@ -8,11 +8,12 @@ import datetime
 import html
 import json
 import os
+import re
 import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from data import SITE_URL, BUSINESS as B, DAYS, REVIEW_THEMES, REVIEWS, SERVICES, BRANDS, SOLD_BRANDS, BRAND_SALES, SOLD_WATCH_BRANDS, PHOTOS, AREAS  # noqa: E402
+from data import SITE_URL, GA4_ID, BUSINESS as B, DAYS, REVIEW_THEMES, REVIEWS, SERVICES, BRANDS, SOLD_BRANDS, BRAND_SALES, SOLD_WATCH_BRANDS, PHOTOS, AREAS  # noqa: E402
 from guides import GUIDES  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -376,6 +377,42 @@ def area_pills(areas, service=None):
     return '<ul class="pills">' + "".join(out) + "</ul>"
 
 
+def analytics_head():
+    """Google Analytics 4, plus events for taps on Call / WhatsApp / Directions / reviews links.
+
+    gtag.js is fetched only after the page has finished loading, so it never delays the first paint.
+    Hits made before it arrives wait in dataLayer and are sent once it loads. Off when GA4_ID is empty.
+    """
+    if not GA4_ID:
+        return ""
+    if not re.fullmatch(r"G-[A-Z0-9]{4,20}", GA4_ID):
+        sys.exit(f"GA4_ID in src/data.py should look like G-AB12CD34EF, not {GA4_ID!r}")
+    return f"""
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() {{ dataLayer.push(arguments); }}
+gtag("js", new Date());
+gtag("config", "{GA4_ID}");
+addEventListener("load", function () {{
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id={GA4_ID}";
+  document.head.appendChild(s);
+}});
+document.addEventListener("click", function (ev) {{
+  var a = ev.target.closest && ev.target.closest("a[href]");
+  if (!a) return;
+  var h = a.getAttribute("href"), name = null;
+  if (h.indexOf("tel:") === 0) name = "call_click";
+  else if (h.indexOf("https://wa.me/") === 0) name = "whatsapp_click";
+  else if (/google\\.com\\/maps/.test(h)) name = /review|★/i.test(a.textContent) ? "reviews_click" : "directions_click";
+  if (!name) return;
+  var where = a.closest(".bar") ? "sticky_bar" : a.closest(".hdr, .top") ? "header" : a.closest(".ftr") ? "footer" : "page";
+  gtag("event", name, {{ link_location: where, link_url: h.slice(0, 100) }});
+}});
+</script>"""
+
+
 def page(path, title, description, body, schema=None, crumbs=None, og_type="website", priority="0.6", head_extra=""):
     canonical = SITE_URL + path
     graph = [business_schema()]
@@ -414,7 +451,7 @@ def page(path, title, description, body, schema=None, crumbs=None, og_type="webs
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css">{head_extra}
+<link rel="stylesheet" href="/style.css">{head_extra}{analytics_head()}
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>

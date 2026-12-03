@@ -44,6 +44,22 @@ The ready-to-deploy website is in the **`public/`** folder.
 5. **Keep NAP identical** (Name, Address, Phone) on Google, Justdial and every other listing.
 6. Keep asking happy customers for Google reviews. Reviews are the biggest local ranking factor.
 
+## Analytics: counting calls, WhatsApps and direction requests
+
+Analytics is off until you add a Google Analytics 4 ID.
+
+1. In [Google Analytics](https://analytics.google.com), create a GA4 property and a Web data stream for `https://www.jaysantoshi.watch`. Copy its Measurement ID (`G-…`).
+2. Paste it into `GA4_ID` in `src/data.py`, rebuild and deploy.
+3. Every page then records these events, each with `link_location` (`sticky_bar`, `header`, `footer` or `page`):
+   `call_click`, `whatsapp_click`, `directions_click` and `reviews_click`.
+   In GA4, open Admin → Events and mark the first three as **key events**.
+4. In GA4 Admin, link Search Console, so search queries and visits show up side by side.
+5. In Google Business Profile, set the Website field to
+   `https://www.jaysantoshi.watch/?utm_source=google&utm_medium=organic&utm_campaign=gbp`
+   so visits from the Maps listing show up as their own campaign in GA4. The page's canonical tag still points to the clean URL.
+
+The WhatsApp buttons already pre-fill the area or service the visitor was reading ("Hello, I am from Motera…"), so the shop can see where each chat came from.
+
 ## Editing content
 
 All the shop details, services, areas and brands are in **`src/data.py`**. The guide articles are in **`src/guides.py`**.

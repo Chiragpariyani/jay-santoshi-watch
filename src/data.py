@@ -10,6 +10,11 @@ Edit this file, then run `python3 src/build.py` to regenerate the site in /publi
 # Change this to your real domain once you connect one (no trailing slash).
 SITE_URL = "https://www.jaysantoshi.watch"
 
+# Google Analytics 4 measurement ID, e.g. "G-AB12CD34EF" (GA4 → Admin → Data streams → Web).
+# Leave empty to switch analytics off. When set, every page also records taps on
+# Call, WhatsApp, Directions and Google-reviews links as GA4 events.
+GA4_ID = ""
+
 BUSINESS = {
     "name": "Jay Santoshi Watch",
     "alt_names": ["Jay Santoshi Watch Co.", "Jay Santoshi Watch Company", "Jai Santoshi Watch"],
