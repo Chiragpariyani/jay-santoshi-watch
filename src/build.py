@@ -361,6 +361,38 @@ def gallery(keys, heading="Inside our shop", alt=False, intro=""):
             f'<div class="gallery">{figs}</div></div></section>')
 
 
+# Home-page carousel order; any photo added to PHOTOS later is appended automatically.
+CAROUSEL_ORDER = ["storefront-wide", "interior", "display", "sonata-gold", "sonata-chrono", "sonata-sleek", "timex-ladies",
+                  "gift-box", "ajanta-designer", "ajanta-classique", "station-clock", "alarm-clock", "storefront"]
+
+
+def carousel(keys, heading, alt=False, intro=""):
+    """Sideways-scrolling photo strip: swipe on phones, arrow buttons on larger screens. Photos keep their own shape."""
+    slides = "".join(
+        f'<figure class="slide"><img src="/img/{PHOTOS[k]["file"]}" width="{PHOTOS[k]["w"]}" height="{PHOTOS[k]["h"]}" '
+        f'alt="{e(PHOTOS[k]["alt"])}" loading="lazy" decoding="async"><figcaption>{e(PHOTOS[k]["caption"])}</figcaption></figure>'
+        for k in keys)
+    intro = f"<p>{e(intro)}</p>" if intro else ""
+    return f"""<section{" class=alt" if alt else ""}><div class="wrap"><h2 style="margin-top:0">{e(heading)}</h2>{intro}
+<div class="carousel" role="region" aria-roledescription="carousel" aria-label="{e(heading)}">
+<button class="car-btn prev" type="button" aria-label="Previous photos">&#8249;</button>
+<div class="car-track" tabindex="0">{slides}</div>
+<button class="car-btn next" type="button" aria-label="Next photos">&#8250;</button>
+</div></div></section>
+<script>
+document.querySelectorAll(".carousel").forEach(function (c) {{
+  var t = c.querySelector(".car-track"), prev = c.querySelector(".prev"), next = c.querySelector(".next");
+  var how = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  function go(d) {{ t.scrollBy({{ left: d * t.clientWidth * 0.8, behavior: how }}); }}
+  function update() {{ prev.disabled = t.scrollLeft < 5; next.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 5; }}
+  prev.addEventListener("click", function () {{ go(-1); }});
+  next.addEventListener("click", function () {{ go(1); }});
+  t.addEventListener("scroll", update, {{ passive: true }});
+  addEventListener("resize", update); update();
+}});
+</script>"""
+
+
 VIDEO_POSTER = "/video/shop-tour-poster.webp"
 
 
@@ -625,7 +657,7 @@ def build_home():
 <p>From {B["review_count"]}+ Google reviews, these are the things customers mention most:</p><div class="grid">{themes}</div>
 </div></section>
 {reviews_section(range(len(REVIEWS)), "Real reviews from our customers")}
-{gallery(["interior", "display", "station-clock", "alarm-clock"], "Visit our shop", alt=True, intro="Watches from Titan, Sonata, Fastrack, Lamex and Maxima, Ajanta wall and digital clocks, and a counter for battery and strap work. Look for the red TITAN signboard at Swapna Shilp Complex, Nigam Nagar.")}
+{carousel(CAROUSEL_ORDER + [k for k in PHOTOS if k not in CAROUSEL_ORDER], "Visit our shop", alt=True, intro=f"Watches from Titan, Sonata, Fastrack, Timex, Lamex and Maxima, Ajanta wall and digital clocks, and a counter for battery and strap work. Look for the red TITAN signboard at Swapna Shilp Complex, Nigam Nagar. Scroll sideways to see all {len(PHOTOS)} photos.")}
 <section><div class="wrap"><h2 style="margin-top:0">Watch shop near you, across Ahmedabad</h2>
 <p>We're in Chandkheda, North Ahmedabad, close to Motera, Sabarmati, Visat, Zundal, Tragad and Gandhinagar. Customers also come to us from across the city. Find your area:</p>
 {area_pills(AREAS)}</div></section>
