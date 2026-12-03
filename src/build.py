@@ -650,6 +650,7 @@ def build_home():
 <a class="btn btn-wa" href="{e(wa_link())}" rel="noopener" target="_blank">{icon("wa", 18)} WhatsApp us</a>
 <a class="btn btn-line" href="{e(B["directions_url"])}" rel="noopener" target="_blank">{icon("pin", 18)} Directions</a></div>
 </div>{hero_video()}</div></section>
+{carousel(CAROUSEL_ORDER + [k for k in PHOTOS if k not in CAROUSEL_ORDER], "Visit our shop", alt=True, intro=f"Our watches, wall clocks and repair counter at Swapna Shilp Complex, Nigam Nagar. Scroll sideways to see all {len(PHOTOS)} photos.")}
 <section><div class="wrap">{answer_box(summary, "About us in one paragraph")}
 <p class="local">ચાંદખેડામાં ઘડિયાળની દુકાન અને ઘડિયાળ રિપેર · चांदखेड़ा में घड़ी की दुकान और घड़ी रिपेयर</p></div></section>
 <section><div class="wrap"><h2 style="margin-top:0">Watch, clock &amp; battery services</h2>{services}</div></section>
@@ -657,7 +658,6 @@ def build_home():
 <p>From {B["review_count"]}+ Google reviews, these are the things customers mention most:</p><div class="grid">{themes}</div>
 </div></section>
 {reviews_section(range(len(REVIEWS)), "Real reviews from our customers")}
-{carousel(CAROUSEL_ORDER + [k for k in PHOTOS if k not in CAROUSEL_ORDER], "Visit our shop", alt=True, intro=f"Watches from Titan, Sonata, Fastrack, Timex, Lamex and Maxima, Ajanta wall and digital clocks, and a counter for battery and strap work. Look for the red TITAN signboard at Swapna Shilp Complex, Nigam Nagar. Scroll sideways to see all {len(PHOTOS)} photos.")}
 <section><div class="wrap"><h2 style="margin-top:0">Watch shop near you, across Ahmedabad</h2>
 <p>We're in Chandkheda, North Ahmedabad, close to Motera, Sabarmati, Visat, Zundal, Tragad and Gandhinagar. Customers also come to us from across the city. Find your area:</p>
 {area_pills(AREAS)}</div></section>
