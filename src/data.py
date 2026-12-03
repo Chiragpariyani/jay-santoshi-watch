@@ -614,7 +614,7 @@ PHOTOS = {
                     "alt": "Ajanta RGB digital alarm clock with colour display at Jay Santoshi Watch",
                     "caption": "Ajanta RGB digital alarm clock."},
     # Photos from the shop's Google Business Profile (December 2026)
-    "storefront-wide": {"file": "jay-santoshi-watch-storefront-nigam-nagar-chandkheda.webp", "w": 889, "h": 500,
+    "storefront-wide": {"file": "jay-santoshi-watch-storefront-nigam-nagar-chandkheda.webp", "w": 889, "h": 500, "focus": "40% 50%",
                         "alt": "Jay Santoshi Watch shop front with the red TITAN – Jay Santoshi Watch signboard, Lamex boards and the Gujarati 'Jay Santoshi Watch Sales and Service' board, Swapna Shilp Complex, Nigam Nagar, Chandkheda",
                         "caption": "Our shop front at Swapna Shilp Complex, Nigam Nagar: look for the red TITAN signboard."},
     "ajanta-designer": {"file": "ajanta-designer-series-wall-clock.webp", "w": 319, "h": 424,

@@ -362,33 +362,68 @@ def gallery(keys, heading="Inside our shop", alt=False, intro=""):
 
 
 # Home-page carousel order; any photo added to PHOTOS later is appended automatically.
-CAROUSEL_ORDER = ["storefront-wide", "interior", "display", "sonata-gold", "sonata-chrono", "sonata-sleek", "timex-ladies",
-                  "gift-box", "ajanta-designer", "ajanta-classique", "station-clock", "alarm-clock", "storefront"]
+CAROUSEL_ORDER = ["interior", "sonata-gold", "ajanta-designer", "display", "timex-ladies", "gift-box", "station-clock",
+                  "sonata-chrono", "ajanta-classique", "sonata-sleek", "alarm-clock", "storefront-wide", "storefront"]
 
 
-def carousel(keys, heading, alt=False, intro=""):
-    """Sideways-scrolling photo strip: swipe on phones, arrow buttons on larger screens. Photos keep their own shape."""
+def carousel(keys, heading, intro="", alt=False):
+    """Slideshow: one large photo at a time, arrows, dots, swipe, and auto-advance that stops when the visitor takes over."""
+    n = len(keys)
     slides = "".join(
-        f'<figure class="slide"><img src="/img/{PHOTOS[k]["file"]}" width="{PHOTOS[k]["w"]}" height="{PHOTOS[k]["h"]}" '
-        f'alt="{e(PHOTOS[k]["alt"])}" loading="lazy" decoding="async"><figcaption>{e(PHOTOS[k]["caption"])}</figcaption></figure>'
-        for k in keys)
-    intro = f"<p>{e(intro)}</p>" if intro else ""
-    return f"""<section{" class=alt" if alt else ""}><div class="wrap"><h2 style="margin-top:0">{e(heading)}</h2>{intro}
+        f'<figure class="slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}">'
+        f'<img src="/img/{PHOTOS[k]["file"]}" width="{PHOTOS[k]["w"]}" height="{PHOTOS[k]["h"]}" alt="{e(PHOTOS[k]["alt"])}" '
+        f'loading="lazy" decoding="async"{f' style="object-position:{PHOTOS[k]["focus"]}"' if PHOTOS[k].get("focus") else ""}>'
+        f'<figcaption>{e(PHOTOS[k]["caption"])}</figcaption></figure>'
+        for i, k in enumerate(keys))
+    dots = "".join(f'<button type="button" aria-label="Show photo {i + 1}"></button>' for i in range(n))
+    return f"""<section{" class=alt" if alt else ""}><div class="wrap shop-photos">
+<div><h2 style="margin-top:0">{e(heading)}</h2><p>{e(intro)}</p><p class="note">Swipe, or tap the arrows, to see all {n} photos.</p>
+<div class="btns"><a class="btn btn-gold" href="{e(B["directions_url"])}" rel="noopener" target="_blank">{icon("pin", 18)} Get directions</a></div></div>
 <div class="carousel" role="region" aria-roledescription="carousel" aria-label="{e(heading)}">
-<button class="car-btn prev" type="button" aria-label="Previous photos">&#8249;</button>
-<div class="car-track" tabindex="0">{slides}</div>
-<button class="car-btn next" type="button" aria-label="Next photos">&#8250;</button>
+<div class="car-stage"><div class="car-track" tabindex="0">{slides}</div>
+<button class="car-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
+<button class="car-btn next" type="button" aria-label="Next photo">&#8250;</button>
+<span class="car-count" aria-hidden="true">1 / {n}</span></div>
+<div class="car-controls"><div class="car-dots">{dots}</div>
+<button class="car-pause" type="button" aria-label="Pause slideshow">&#10074;&#10074;</button></div>
 </div></div></section>
 <script>
 document.querySelectorAll(".carousel").forEach(function (c) {{
-  var t = c.querySelector(".car-track"), prev = c.querySelector(".prev"), next = c.querySelector(".next");
-  var how = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-  function go(d) {{ t.scrollBy({{ left: d * t.clientWidth * 0.8, behavior: how }}); }}
-  function update() {{ prev.disabled = t.scrollLeft < 5; next.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 5; }}
-  prev.addEventListener("click", function () {{ go(-1); }});
-  next.addEventListener("click", function () {{ go(1); }});
-  t.addEventListener("scroll", update, {{ passive: true }});
-  addEventListener("resize", update); update();
+  var t = c.querySelector(".car-track"), slides = t.children, n = slides.length, dots = c.querySelectorAll(".car-dots button");
+  var count = c.querySelector(".car-count"), pause = c.querySelector(".car-pause");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, how = reduce ? "auto" : "smooth";
+  var idx = -1, playing = !reduce, inView = false, hover = false, raf = 0;
+  function load(i) {{ var img = slides[(i + n) % n].querySelector("img"); if (img.loading === "lazy") img.loading = "eager"; }}
+  function go(i) {{ t.scrollTo({{ left: ((i + n) % n) * t.clientWidth, behavior: how }}); }}
+  function show(i) {{
+    idx = i; count.textContent = (i + 1) + " / " + n;
+    dots.forEach(function (d, k) {{ d.setAttribute("aria-current", k === i ? "true" : "false"); }});
+    load(i + 1); load(i + 2);
+  }}
+  function setPlaying(p) {{
+    playing = p; pause.innerHTML = p ? "&#10074;&#10074;" : "&#9654;";
+    pause.setAttribute("aria-label", p ? "Pause slideshow" : "Play slideshow");
+  }}
+  function userTookOver() {{ setPlaying(false); }}
+  t.addEventListener("scroll", function () {{
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {{ var i = Math.round(t.scrollLeft / t.clientWidth); if (i !== idx) show(i); }});
+  }}, {{ passive: true }});
+  c.querySelector(".prev").addEventListener("click", function () {{ userTookOver(); go(idx - 1); }});
+  c.querySelector(".next").addEventListener("click", function () {{ userTookOver(); go(idx + 1); }});
+  dots.forEach(function (d, k) {{ d.addEventListener("click", function () {{ userTookOver(); go(k); }}); }});
+  pause.addEventListener("click", function () {{ setPlaying(!playing); }});
+  t.addEventListener("pointerdown", userTookOver);
+  t.addEventListener("wheel", function (ev) {{ if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) userTookOver(); }}, {{ passive: true }});
+  t.addEventListener("keydown", userTookOver);
+  c.addEventListener("mouseenter", function () {{ hover = true; }});
+  c.addEventListener("mouseleave", function () {{ hover = false; }});
+  addEventListener("resize", function () {{ t.scrollTo({{ left: idx * t.clientWidth }}); }});
+  if ("IntersectionObserver" in window) {{
+    new IntersectionObserver(function (es) {{ inView = es[0].isIntersecting; if (inView) {{ load(0); load(1); }} }}, {{ threshold: 0.5 }}).observe(c);
+  }} else {{ inView = true; }}
+  setInterval(function () {{ if (playing && inView && !hover && !document.hidden) go(idx + 1); }}, 4500);
+  setPlaying(playing); show(0);
 }});
 </script>"""
 
@@ -650,7 +685,7 @@ def build_home():
 <a class="btn btn-wa" href="{e(wa_link())}" rel="noopener" target="_blank">{icon("wa", 18)} WhatsApp us</a>
 <a class="btn btn-line" href="{e(B["directions_url"])}" rel="noopener" target="_blank">{icon("pin", 18)} Directions</a></div>
 </div>{hero_video()}</div></section>
-{carousel(CAROUSEL_ORDER + [k for k in PHOTOS if k not in CAROUSEL_ORDER], "Visit our shop", alt=True, intro=f"Our watches, wall clocks and repair counter at Swapna Shilp Complex, Nigam Nagar. Scroll sideways to see all {len(PHOTOS)} photos.")}
+{carousel(CAROUSEL_ORDER + [k for k in PHOTOS if k not in CAROUSEL_ORDER], "Visit our shop", alt=True, intro="Our watches, wall clocks and repair counter at Swapna Shilp Complex, Nigam Nagar, near ONGC.")}
 <section><div class="wrap">{answer_box(summary, "About us in one paragraph")}
 <p class="local">ચાંદખેડામાં ઘડિયાળની દુકાન અને ઘડિયાળ રિપેર · चांदखेड़ा में घड़ी की दुकान और घड़ी रिपेयर</p></div></section>
 <section><div class="wrap"><h2 style="margin-top:0">Watch, clock &amp; battery services</h2>{services}</div></section>
