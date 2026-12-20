@@ -14,7 +14,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from data import SITE_URL, GA4_ID, BUSINESS as B, DAYS, REVIEW_THEMES, REVIEWS, SERVICES, BRANDS, SOLD_BRANDS, BRAND_SALES, SOLD_WATCH_BRANDS, PHOTOS, AREAS  # noqa: E402
+from data import SITE_URL, GA4_ID, BUSINESS as B, DAYS, REVIEW_THEMES, REVIEWS, SERVICES, BRANDS, SOLD_BRANDS, BRAND_SALES, BRAND_LOGOS, SOLD_WATCH_BRANDS, PHOTOS, AREAS  # noqa: E402
 from guides import GUIDES  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -204,7 +204,7 @@ def business_schema():
                 for s in SERVICES
             ],
         },
-        "brand": [{"@type": "Brand", "name": n} for n in SOLD_BRANDS],
+        "brand": [brand_schema(b) for b in BRANDS if b["sold"]],
         "sameAs": B["same_as"],
     }
 
@@ -272,7 +272,7 @@ def footer():
 <div><h3>Areas</h3><ul>{area_links}</ul></div>
 <div><h3>More</h3><ul>{more}</ul></div>
 </div>
-<p class="legal">© {datetime.date.today().year} {e(B["name"])}, Chandkheda, Ahmedabad. {e(B["name"])} is an authorised Titan dealer. Repairs are done by our own team; we are not an authorised service centre of any brand. Other brand names describe the watches we sell and work on.</p>
+<p class="legal">© {datetime.date.today().year} {e(B["name"])}, Chandkheda, Ahmedabad. {e(B["name"])} is an authorised Titan dealer. Repairs are done by our own team; we are not an authorised service centre of any brand. Other brand names describe the watches we sell and work on; brand logos are trademarks of their owners.</p>
 </div></footer>
 <nav class="bar" aria-label="Quick contact">
 <a href="tel:{B["phone"]}">{icon("phone")}Call</a>
@@ -658,7 +658,7 @@ def build_home():
     services = service_cards(REPAIRS) + "<h3 style='margin-top:24px'>Shop watches, clocks, straps &amp; batteries</h3>" + service_cards(SHOP)
     themes = "".join(f'<div class="card"><div class="ico">{icon("star")}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in REVIEW_THEMES)
     guides = "".join(f'<div class="card"><h3><a href="/guides/{g["slug"]}/">{e(g["title"])}</a></h3><p>{e(g["description"])}</p></div>' for g in GUIDES[:6])
-    sold = '<ul class="pills">' + "".join(f'<li><a href="/brands/{b["slug"]}/">{e(b["name"])}</a></li>' for b in BRANDS if b["sold"]) + "</ul>"
+    sold = logo_grid([b for b in BRANDS if b["sold"]])
     brands = '<ul class="pills">' + "".join(f'<li><a href="/brands/{b["slug"]}/">{e(b["name"])}</a></li>' for b in BRANDS if not b["sold"]) + "</ul"
     faqs = [
         ("Where is Jay Santoshi Watch located?", f"{B['name']} is at {full_address()}."),
@@ -697,7 +697,7 @@ def build_home():
 <p>We're in Chandkheda, North Ahmedabad, close to Motera, Sabarmati, Visat, Zundal, Tragad and Gandhinagar. Customers also come to us from across the city. Find your area:</p>
 {area_pills(AREAS)}</div></section>
 <section class="alt"><div class="wrap"><h2 style="margin-top:0">Watch brands we sell</h2>
-<p>New watches for men, women and kids from:</p>{sold}
+<p>New watches for men, women and kids, and Ajanta clocks. Tap a brand to see what we stock:</p>{sold}
 <h2>Brands we also service</h2>
 <p>Battery, strap, glass and repair work for everyday watches from these and many other brands:</p>{brands}</div></section>
 <section><div class="wrap"><h2 style="margin-top:0">Watch care guides</h2><div class="grid">{guides}</div></div></section>
@@ -742,8 +742,11 @@ def brand_links_for_service(s):
         bs, head, idx = [b for b in BRANDS if is_clock_brand(b)], "Repairs by brand", 2
     else:
         return ""
-    pills = "".join(f'<li><a href="{brand_paths(b)[idx]}">{e(b["name"])}</a></li>' for b in bs)
-    return f'<section><div class="wrap"><h2 style="margin-top:0">{head}</h2><ul class="pills">{pills}</ul></div></section>'
+    if idx == 1:
+        links = logo_grid(bs, 1)
+    else:
+        links = '<ul class="pills">' + "".join(f'<li><a href="{brand_paths(b)[idx]}">{e(b["name"])}</a></li>' for b in bs) + "</ul>"
+    return f'<section><div class="wrap"><h2 style="margin-top:0">{head}</h2>{links}</div></section>'
 
 
 def svc_desc(s):
@@ -877,13 +880,18 @@ def build_brands_index():
         for b in bs:
             hub, sales, service = brand_paths(b)
             sub = (f'<p style="margin-top:10px;position:relative;z-index:1"><a href="{sales}">Buy</a> · <a href="{service}">Service</a></p>' if sales else "")
-            out.append(f'<div class="card"><h3><a href="{hub}">{e(b["name"])}{label}</a></h3><p>{e(b["note"])}</p>{sub}</div>')
+            mark = ""
+            if b["sold"]:
+                mark = (logo_img(b, alt=b["name"] + " logo") if b["slug"] in BRAND_LOGOS
+                        else f'<span class="logo-word" aria-hidden="true">{e(brand_word(b))}</span>')
+                mark = f'<div class="card-logo">{mark}</div>'
+            out.append(f'<div class="card">{mark}<h3><a href="{hub}">{e(b["name"])}{"" if is_clock_brand(b) else label}</a></h3><p>{e(b["note"])}</p>{sub}</div>')
         return '<div class="grid">' + "".join(out) + "</div>"
     body = f"""<div class="wrap page-head"><h1>Watch Brands We Sell &amp; Repair in Ahmedabad</h1>
 <p class="lead">New Titan, Sonata, Fastrack, Timex, Maxima and Lamex watches and Ajanta clocks, plus battery replacement, straps, glass and everyday repairs for most popular watch and clock brands, at our Chandkheda shop.</p></div>
 <section><div class="wrap"><h2 style="margin-top:0">Brands we sell</h2>{cards([b for b in BRANDS if b["sold"]], " watches")}
 <h2>Brands we service</h2>{cards([b for b in BRANDS if not b["sold"]], " repair")}
-<p class="note">{e(B["name"])} is an authorised Titan dealer. Repairs are done by our own team; we are not an authorised service centre for any brand. Other brand names describe the products we sell and work on. For warranty repairs, please use the brand's authorised service centre.</p></div></section>{cta_block()}"""
+<p class="note">{e(B["name"])} is an authorised Titan dealer. Repairs are done by our own team; we are not an authorised service centre for any brand. Other brand names describe the products we sell and work on, and brand logos are trademarks of their owners. For warranty repairs, please use the brand's authorised service centre.</p></div></section>{cta_block()}"""
     page("/brands/", f"Watch Brands We Sell & Repair: Titan, Sonata, Fastrack, Lamex, Ajanta | {B['name']}",
          "Buy Titan, Sonata, Fastrack, Timex, Maxima, Lamex watches & Ajanta clocks in Chandkheda. Repairs for Seiko, Casio, HMT, Fossil & more.",
          body, crumbs=crumbs, priority="0.8")
@@ -899,6 +907,49 @@ def brand_paths(b):
 
 def is_clock_brand(b):
     return "Clock" in b["name"]
+
+
+def brand_word(b):
+    """Short brand name for logo tiles: 'Ajanta Clocks' -> 'Ajanta'."""
+    return b["name"].replace(" Clocks", "")
+
+
+def brand_schema(b):
+    node = {"@type": "Brand", "name": b["name"]}
+    if b["slug"] in BRAND_LOGOS:
+        node["logo"] = f"{SITE_URL}/img/brands/{BRAND_LOGOS[b['slug']][0]}"
+    return node
+
+
+def logo_img(b, area=4200, max_w=150, max_h=54, alt="", lazy=True):
+    """A brand logo sized so every logo has about the same visual weight, whether it is wide or tall."""
+    f, w, h = BRAND_LOGOS[b["slug"]]
+    ratio = w / h
+    dw = min(max_w, min(max_h, (area / ratio) ** 0.5) * ratio)
+    load = 'loading="lazy" ' if lazy else ""
+    return (f'<img src="/img/brands/{f}" width="{round(dw)}" height="{round(dw / ratio)}" alt="{e(alt)}" '
+            f'{load}decoding="async">')
+
+
+def logo_tile(b, href, caption):
+    mark = (logo_img(b) if b["slug"] in BRAND_LOGOS
+            else f'<span class="logo-word" aria-hidden="true">{e(brand_word(b))}</span>')
+    return (f'<li><a class="logo-tile" href="{href}"><span class="logo-box">{mark}</span>'
+            f'<span class="logo-cap">{e(caption)}</span></a></li>')
+
+
+def logo_grid(brands, idx=0, small=False):
+    """Logo tiles linking to each brand's hub (idx 0), sales (1) or service (2) page."""
+    tiles = "".join(logo_tile(b, brand_paths(b)[idx], f"{brand_word(b)} {'clocks' if is_clock_brand(b) else 'watches'}")
+                    for b in brands)
+    return f'<ul class="logo-grid{" sm" if small else ""}">{tiles}</ul>'
+
+
+def brand_mark(b):
+    """The brand's logo above a brand page's heading; brands without a logo file get none."""
+    if b["slug"] not in BRAND_LOGOS:
+        return ""
+    return f'<div class="brand-mark">{logo_img(b, area=5600, max_w=200, max_h=64, alt=b["name"] + " logo", lazy=False)}</div>'
 
 
 def brand_disclaimer(b):
@@ -931,7 +982,7 @@ def build_brand_hub(b):
     ]
     title = (f"{b['name']} – Authorised Dealer in Chandkheda, Ahmedabad" if dealer
              else f"{noun} in Chandkheda, Ahmedabad: Buy & Service")
-    body = f"""<div class="wrap page-head"><h1>{e(title)}</h1><p class="lead">{e(info["intro"])}</p>
+    body = f"""<div class="wrap page-head">{brand_mark(b)}<h1>{e(title)}</h1><p class="lead">{e(info["intro"])}</p>
 <div class="btns"><a class="btn btn-dark" href="{sales}">{icon("tag", 18)} Shop {e(b["name"])}</a>
 <a class="btn btn-gold" href="{service}">{icon("tool", 18)} {e(b["name"])} service</a>
 <a class="btn btn-wa" href="{e(wa_link("Hi, I want to ask about " + b["name"]))}" rel="noopener" target="_blank">{icon("wa", 18)} WhatsApp</a></div></div>
@@ -941,7 +992,7 @@ def build_brand_hub(b):
 {faq_html(faqs)}{cta_block()}"""
     page(hub, f"{title} | {B['name']}",
          f"{noun}: buy and service at {B['name']}, Nigam Nagar, Chandkheda, Ahmedabad.{' Authorised dealer.' if dealer else ''} Rated {B['rating']}★. Call {B['phone_display']}.",
-         body, schema=[faq_schema(faqs), {"@type": "Brand", "name": b["name"]}], crumbs=crumbs, priority="0.7")
+         body, schema=[faq_schema(faqs), brand_schema(b)], crumbs=crumbs, priority="0.7")
 
 
 def build_brand_sales(b):
@@ -973,7 +1024,7 @@ def build_brand_sales(b):
     coll = (f"<h2>Collections in stock</h2>{ticks(info['collections'])}" if info["collections"] else "")
     title = (f"Buy {b['name']} Watches in Chandkheda – Authorised {b['name']} Dealer" if dealer
              else f"Buy {noun[0].upper() + noun[1:]} in Chandkheda, Ahmedabad")
-    body = f"""<div class="wrap page-head"><h1>{e(title)}</h1><p class="lead">{e(info["intro"])}</p>
+    body = f"""<div class="wrap page-head">{brand_mark(b)}<h1>{e(title)}</h1><p class="lead">{e(info["intro"])}</p>
 <div class="btns"><a class="btn btn-wa" href="{e(wa_link("Hi, do you have " + b["name"] + " " + ("clocks" if clock else "watches") + " in stock?"))}" rel="noopener" target="_blank">{icon("wa", 18)} Check stock on WhatsApp</a>
 <a class="btn btn-dark" href="tel:{B["phone"]}">{icon("phone", 18)} Call {e(B["phone_display"])}</a></div></div>
 <section><div class="wrap prose">{answer_box(f"Buy {noun} at {B['name']}, {full_address()}." + (f" Authorised {b['name']} dealer." if dealer else "") + (f" {price}." if price else "") + f" Open {HOURS}. Call for current prices.")}
@@ -986,11 +1037,11 @@ def build_brand_sales(b):
 {faq_html(faqs)}
 <section class="alt"><div class="wrap"><h2 style="margin-top:0">Already own a {e(b["name"])}{"" if clock else " watch"}?</h2>
 <p>We also do {e(b["name"])} {"clock repairs and movement replacement" if clock else "battery replacement, straps, glass and repairs"}. <a href="{service}">See {e(b["name"])} service →</a></p>
-<h2>Other brands we sell</h2><ul class="pills">{"".join(f'<li><a href="{brand_paths(x)[1]}">{e(x["name"])}</a></li>' for x in BRANDS if x["sold"] and x["slug"] != b["slug"])}</ul></div></section>
+<h2>Other brands we sell</h2>{logo_grid([x for x in BRANDS if x["sold"] and x["slug"] != b["slug"]], 1, small=True)}</div></section>
 {cta_block()}"""
     page(sales, f"{title} | {B['name']}",
          f"Buy {noun} in Chandkheda, Ahmedabad at {B['name']}.{' Authorised dealer.' if dealer else ''} Check stock on WhatsApp {B['phone2_display']}. Rated {B['rating']}★.",
-         body, schema=[faq_schema(faqs), {"@type": "Brand", "name": b["name"]}], crumbs=crumbs, priority="0.8")
+         body, schema=[faq_schema(faqs), brand_schema(b)], crumbs=crumbs, priority="0.8")
 
 
 def build_brand_service(b):
@@ -1050,7 +1101,7 @@ def build_brand_service(b):
     svc_links = service_cards([SVC[x] for x in (["wall-clock-repair", "wall-clocks"] if clock else
                                                 ["watch-battery-replacement", "watch-repair", "watch-strap-replacement", "watch-glass-replacement"])])
     buy = (f'<p>Looking for a new one? <a href="{sales}">Buy {e(b["name"])} at our shop →</a></p>' if sales else "")
-    body = f"""<div class="wrap page-head"><h1>{e(title)}</h1><p class="lead">{e(b["note"])}</p>
+    body = f"""<div class="wrap page-head">{brand_mark(b)}<h1>{e(title)}</h1><p class="lead">{e(b["note"])}</p>
 <div class="btns"><a class="btn btn-dark" href="tel:{B["phone"]}">{icon("phone", 18)} Call {e(B["phone_display"])}</a>
 {wa_photo_btn("clock" if clock else noun, b["name"] + " service")}</div><p class="note">{e(PHOTO_NOTE)}</p></div>
 <section><div class="wrap prose">{answer_box(answer)}
@@ -1065,7 +1116,7 @@ def build_brand_service(b):
 {faq_html(faqs)}{cta_block()}"""
     page(service, f"{title} | {B['name']}", desc,
          body, schema=[faq_schema(faqs), {"@type": "Service", "name": title, "serviceType": f"{b['name']} repair",
-                                          "provider": {"@id": BIZ_ID}, "brand": {"@type": "Brand", "name": b["name"]},
+                                          "provider": {"@id": BIZ_ID}, "brand": brand_schema(b),
                                           "areaServed": {"@type": "City", "name": B["city"]}, "url": SITE_URL + service}],
          crumbs=crumbs, priority="0.7")
 

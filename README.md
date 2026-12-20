@@ -94,6 +94,8 @@ Then commit and push. Vercel and Netlify redeploy automatically.
 
 To add a new area, copy one entry in `AREAS`, change it, and rebuild. Its page, links and sitemap entry are created automatically.
 
+**Brand logos** live in `src/static/img/brands/` and are listed in `BRAND_LOGOS` in `src/data.py` (with where each came from). Sonata, Lamex and Ajanta show their name until a clean logo file is added: drop the file in that folder, add one line to `BRAND_LOGOS`, and rebuild. Only brands the shop sells get logos; service-only brands stay as text.
+
 ## Home-page video
 
 The hero video (`src/static/video/`) is made from the shop photos by `python3 src/make_video.py` (needs Pillow and ffmpeg).

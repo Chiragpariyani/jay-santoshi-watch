@@ -1,7 +1,7 @@
 {
 "/": {
-"date": "2026-12-03",
-"hash": "10ddb2f1d77ce399"
+"date": "2026-12-20",
+"hash": "1686618cc0b0cb6a"
 },
 "/404.html": {
 "date": "2026-11-16",
@@ -432,16 +432,16 @@
 "hash": "ab1c8db8fbfc4d75"
 },
 "/brands/": {
-"date": "2026-12-03",
-"hash": "87ea11f40f10e67f"
+"date": "2026-12-20",
+"hash": "ae1010a98325913e"
 },
 "/brands/ajanta/": {
 "date": "2026-12-03",
 "hash": "1c5cd626603bb749"
 },
 "/brands/ajanta/clocks/": {
-"date": "2026-12-03",
-"hash": "a43f776febc10bf3"
+"date": "2026-12-20",
+"hash": "e2b7d12ee44400b2"
 },
 "/brands/ajanta/service/": {
 "date": "2026-12-03",
@@ -456,16 +456,16 @@
 "hash": "f6a62e8a2c2d147a"
 },
 "/brands/fastrack/": {
-"date": "2026-12-03",
-"hash": "f350c578595d66b6"
+"date": "2026-12-20",
+"hash": "b71eae56cd71adda"
 },
 "/brands/fastrack/service/": {
-"date": "2026-12-03",
-"hash": "c5b4d8ab3868b1da"
+"date": "2026-12-20",
+"hash": "92a84ee951f371ce"
 },
 "/brands/fastrack/watches/": {
-"date": "2026-12-03",
-"hash": "614b2fedb1a188cd"
+"date": "2026-12-20",
+"hash": "97ba9feeb1b9dab4"
 },
 "/brands/fossil/": {
 "date": "2026-12-03",
@@ -484,20 +484,20 @@
 "hash": "b0983106939162f7"
 },
 "/brands/lamex/watches/": {
-"date": "2026-12-03",
-"hash": "a6c6b4ad17edcd68"
+"date": "2026-12-20",
+"hash": "adf2f7a99f5919ac"
 },
 "/brands/maxima/": {
-"date": "2026-12-03",
-"hash": "53c0150369475f4c"
+"date": "2026-12-20",
+"hash": "4d6fcccaf1666bbe"
 },
 "/brands/maxima/service/": {
-"date": "2026-12-03",
-"hash": "2a3c9286a56002f2"
+"date": "2026-12-20",
+"hash": "0ebbd563db503d3c"
 },
 "/brands/maxima/watches/": {
-"date": "2026-12-03",
-"hash": "b477fbe7f7cebf9a"
+"date": "2026-12-20",
+"hash": "16ca7eaf7cd68886"
 },
 "/brands/seiko/": {
 "date": "2026-12-03",
@@ -512,32 +512,32 @@
 "hash": "76cf73b00450e714"
 },
 "/brands/sonata/watches/": {
-"date": "2026-12-03",
-"hash": "e6afd4d0f19d0b30"
+"date": "2026-12-20",
+"hash": "35b6bd33a9fe1e70"
 },
 "/brands/timex/": {
-"date": "2026-12-03",
-"hash": "cd3665aeabd65ccd"
+"date": "2026-12-20",
+"hash": "6a5c578af67c11cd"
 },
 "/brands/timex/service/": {
-"date": "2026-12-03",
-"hash": "54d4870964dbbabe"
+"date": "2026-12-20",
+"hash": "0b340fcbb6c1591c"
 },
 "/brands/timex/watches/": {
-"date": "2026-12-03",
-"hash": "f810734b7abe44b2"
+"date": "2026-12-20",
+"hash": "c0149f28c243ac1d"
 },
 "/brands/titan/": {
-"date": "2026-12-03",
-"hash": "3b8229ca9ad872f2"
+"date": "2026-12-20",
+"hash": "9ddf507853d088a4"
 },
 "/brands/titan/service/": {
-"date": "2026-12-03",
-"hash": "c47f572034ac0297"
+"date": "2026-12-20",
+"hash": "73c2221b30b6418b"
 },
 "/brands/titan/watches/": {
-"date": "2026-12-03",
-"hash": "3e3b4a7e313639fd"
+"date": "2026-12-20",
+"hash": "e26705b6bf958644"
 },
 "/contact/": {
 "date": "2026-12-03",
@@ -604,8 +604,8 @@
 "hash": "0fe697e77e2d8c1b"
 },
 "/services/gift-watches/": {
-"date": "2026-12-03",
-"hash": "c503c7a3e0420829"
+"date": "2026-12-20",
+"hash": "cc8bf857a0f4e49d"
 },
 "/services/remote-batteries/": {
 "date": "2026-12-03",
@@ -620,8 +620,8 @@
 "hash": "b4fcd9e78f341a12"
 },
 "/services/wall-clocks/": {
-"date": "2026-12-03",
-"hash": "d5aea1396d8e250e"
+"date": "2026-12-20",
+"hash": "5eaad9fa1eef88d6"
 },
 "/services/watch-accessories/": {
 "date": "2026-12-03",
@@ -656,7 +656,7 @@
 "hash": "4ff549f1b6aea560"
 },
 "/services/wrist-watches/": {
-"date": "2026-12-03",
-"hash": "226ef3ca75d54aa0"
+"date": "2026-12-20",
+"hash": "154af8ae6a45990f"
 }
 }

@@ -562,6 +562,22 @@ BRANDS = [
 ]
 
 SOLD_BRANDS = [b["name"] for b in BRANDS if b["sold"]]
+
+# Brand logos shown on the home page and brand pages: slug -> (file in src/static/img/brands/, width, height).
+# Only brands the shop sells get a logo; service-only brands stay as text so we don't look affiliated with them.
+# Sources (checked by eye against the shop's own signboards and displays):
+#   titan    - Titan emblem logo in red, as on the shop's Titan dealer signboard (seeklogo.com preview)
+#   fastrack - Fastrack colour logo (seeklogo.com); same design as Titan Company's official black version
+#   timex    - "Timex logo 2017.svg" from Wikimedia Commons
+#   maxima   - official logo from maximawatches.com (/images/logo-red.webp)
+# Sonata, Lamex and Ajanta: no clean official file found yet, so their tiles show the brand name.
+# To add one later, put the file in src/static/img/brands/ and add a line here.
+BRAND_LOGOS = {
+    "titan": ("titan.webp", 480, 102),
+    "fastrack": ("fastrack.webp", 480, 232),
+    "timex": ("timex.svg", 322, 63),
+    "maxima": ("maxima.webp", 480, 194),
+}
 # Sales-page details for brands we sell. Prices only where the shop gave them ("call for price" otherwise).
 BRAND_SALES = {
     "titan": {"dealer": True, "price": "Titan watches up to ₹10,000",

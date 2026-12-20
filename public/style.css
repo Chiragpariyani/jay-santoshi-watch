@@ -173,3 +173,21 @@ table.hours td+td{text-align:right}
 .car-pause{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.75rem;cursor:pointer;flex:0 0 auto}
 .hero-video video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow);border:3px solid rgba(255,255,255,.12);background:#0e1730 url("/video/shop-tour-poster.webp") center/cover}
 .hero-video{max-width:440px;justify-self:center;width:100%}
+
+/* brand logos */
+.logo-grid{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.logo-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:118px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s}
+.logo-tile:hover{border-color:var(--gold);box-shadow:var(--shadow);transform:translateY(-2px);color:var(--ink)}
+.logo-box{flex:none;height:56px;max-width:100%;display:flex;align-items:center;justify-content:center}
+.logo-box img{display:block;max-width:100%;height:auto}
+.logo-word{font-weight:800;font-size:1.3rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.logo-cap{font-size:.82rem;line-height:1.25;font-weight:600;color:var(--muted)}
+.logo-grid.sm{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.logo-grid.sm .logo-tile{height:96px}
+.logo-grid.sm .logo-box{height:44px}
+.logo-grid.sm .logo-box img{max-height:44px;width:auto}
+.card-logo{height:56px;display:flex;align-items:center;margin-bottom:10px}
+.card-logo img{display:block;max-width:100%;height:auto}
+.brand-mark{margin:6px 0 14px}
+.brand-mark img{display:block;max-width:100%;height:auto}
+@media (max-width:520px){.logo-grid{grid-template-columns:repeat(2,1fr)}.logo-tile{height:108px}}
