@@ -685,6 +685,8 @@ def build_home():
 <a class="btn btn-wa" href="{e(wa_link())}" rel="noopener" target="_blank">{icon("wa", 18)} WhatsApp us</a>
 <a class="btn btn-line" href="{e(B["directions_url"])}" rel="noopener" target="_blank">{icon("pin", 18)} Directions</a></div>
 </div>{hero_video()}</div></section>
+<section><div class="wrap"><h2 style="margin-top:0">Watch brands we sell</h2>
+<p>New watches for men, women and kids, and Ajanta clocks. Tap a brand to see what we stock:</p>{sold}</div></section>
 {carousel(CAROUSEL_ORDER + [k for k in PHOTOS if k not in CAROUSEL_ORDER], "Visit our shop", alt=True, intro="Our watches, wall clocks and repair counter at Swapna Shilp Complex, Nigam Nagar, near ONGC.")}
 <section><div class="wrap">{answer_box(summary, "About us in one paragraph")}
 <p class="local">ચાંદખેડામાં ઘડિયાળની દુકાન અને ઘડિયાળ રિપેર · चांदखेड़ा में घड़ी की दुकान और घड़ी रिपेयर</p></div></section>
@@ -696,9 +698,7 @@ def build_home():
 <section><div class="wrap"><h2 style="margin-top:0">Watch shop near you, across Ahmedabad</h2>
 <p>We're in Chandkheda, North Ahmedabad, close to Motera, Sabarmati, Visat, Zundal, Tragad and Gandhinagar. Customers also come to us from across the city. Find your area:</p>
 {area_pills(AREAS)}</div></section>
-<section class="alt"><div class="wrap"><h2 style="margin-top:0">Watch brands we sell</h2>
-<p>New watches for men, women and kids, and Ajanta clocks. Tap a brand to see what we stock:</p>{sold}
-<h2>Brands we also service</h2>
+<section class="alt"><div class="wrap"><h2 style="margin-top:0">Brands we also service</h2>
 <p>Battery, strap, glass and repair work for everyday watches from these and many other brands:</p>{brands}</div></section>
 <section><div class="wrap"><h2 style="margin-top:0">Watch care guides</h2><div class="grid">{guides}</div></div></section>
 {faq_html(faqs)}
